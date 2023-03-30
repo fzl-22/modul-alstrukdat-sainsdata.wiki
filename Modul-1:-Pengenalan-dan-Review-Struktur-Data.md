@@ -660,7 +660,9 @@ Output
 
 # 6. Dictionary
 Dictionary adalah salah satu jenis tipe data pada Python yang digunakan untuk menyimpan pasangan key-value. Dalam dictionary, setiap elemen memiliki key yang unik dan tidak boleh duplikat. Key pada dictionary bersifat immutable, artinya tidak dapat diubah setelah dideklarasikan. Sedangkan value pada dictionary bisa berupa tipe data apa saja, bahkan bisa berupa dictionary lagi.
-																		![Data Structures Dictionarys](https://i0.wp.com/4.bp.blogspot.com/-_rW1tVZi9dI/Wdnc3Z0_J9I/AAAAAAAADas/llVq3RXrtTU3PbLPQtHvm_RtoC-1hTKTQCEwYBhgL/s1600/dictionarypy.jpg?ssl=1)
+
+![Data Structures Dictionarys](https://i0.wp.com/4.bp.blogspot.com/-_rW1tVZi9dI/Wdnc3Z0_J9I/AAAAAAAADas/llVq3RXrtTU3PbLPQtHvm_RtoC-1hTKTQCEwYBhgL/s1600/dictionarypy.jpg?ssl=1)
+
 Dictionary sangat berguna untuk menyimpan data yang membutuhkan akses dengan cepat, karena data pada dictionary diakses dengan menggunakan key yang unik. Selain itu, dictionary juga bisa digunakan untuk memodelkan data yang kompleks dengan lebih mudah.
 
 ## 6.1 Deklarasi Dictionary
