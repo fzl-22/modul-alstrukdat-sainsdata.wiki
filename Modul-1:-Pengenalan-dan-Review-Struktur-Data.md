@@ -44,7 +44,7 @@ Namun, kita juga bisa membuat sendiri struktur data (*user-defined*) lain dengan
 - Graph
 - HashMap
 
-Sebagai contoh, struktur data Graph dapat diimplementasikan menggunakan List maupun Array (Array tidak disediakan secara *built-in*, namun kalian wajib mempelajarinya [di sini](https://github.com/fzl-22/ALPRO-SainsData-ITTelkomSurabaya/wiki/Modul-7-:-Array))
+Sebagai contoh, struktur data Graph dapat diimplementasikan menggunakan List maupun Array (Array tidak disediakan secara *built-in*, namun kalian wajib mempelajarinya lebih detail [di sini](https://github.com/fzl-22/ALPRO-SainsData-ITTelkomSurabaya/wiki/Modul-7-:-Array))
 
 # 2. List
 List merupakan salah satu jenis tipe data yang dimiliki oleh python. Berbeda dengan jenis tipe data lainnya, list memungkinkan variabel untuk dapat menampung lebih dari satu data di dalamnya. Selain dapat menampung lebih dari satu data, data-data yang dapat disimpan di dalam variabel list tersebut dapat terdiri dari berbagai jenis tipe data. 
