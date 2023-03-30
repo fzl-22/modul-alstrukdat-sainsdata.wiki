@@ -259,34 +259,6 @@ Apabila ingin membuat array multidimensi secara manual, maka penulisan tanda kur
 - Array 3 dimensi terdiri dari beberapa array 2 dimensi.
 - Array N dimensi terdiri dari beberapa array N - 1 dimensi.
 
-Maka dari itu, tanda kurung siku dalam `np.array( )` digunakan untuk mengapit dimensi di bawahnya.
-
-```
-Array 1 Dimensi:
-[1, 2, 3, 4, 5] <- tanda [ ] mengapit elemen-elemen data array
-
-Array 2 Dimensi
-[ <- mengapit beberapa array 1 dimensi 
-	[1, 2, 3], <- mengapit elemen-elemen dalam array 1 dimensi pertama
-	[4, 5, 6], <- mengapit elemen-elemen dalam array 1 dimensi kedua
-	[7, 8, 9]  <- mengapit elemen-elemen dalam array 1 dimensi ketiga
-] <- mengapit beberapa array 1 dimensi
-
-Array 3 Dimensi
-[ <- mengapit beberapa array 2 dimensi
-	[  <- mengapit beberapa array 1 dimensi dalam array 2 dimensi pertama
-		[1, 2, 3], <- mengapit elemen-elemen dalam array 1 dimensi pertama
-		[4, 5, 6], <- mengapit elemen-elemen dalam array 1 dimensi kedua
-		[7, 8, 9]  <- mengapit elemen-elemen dalam array 1 dimensi ketiga
-	], <- mengapit beberapa array 1 dimensi dalam array 2 dimensi pertama
-	[  <- mengapit beberapa array 1 dimensi dalam array 2 dimensi kedua
-		[10, 11, 12], <- mengapit elemen-elemen dalam array 1 dimensi keempat
-		[13, 14, 15], <- mengapit elemen-elemen dalam array 1 dimensi kelima
-		[16, 17, 18]  <- mengapit elemen-elemen dalam array 1 dimensi keenam
-	] <- mengapit beberapa array 1 dimensi dalam array 2 dimensi kedua
-] <- mengapit beberapa array 2 dimensi
-```
-
 Selain mendeklarasikan secara langsung, `array` juga bisa dideklarasikan dengan menggunakan data yang ada pada `list` atau `tuple`. Contoh:
 
 `````Python
@@ -332,7 +304,13 @@ print(arrArange2)
 print(arrArange3)
 print(arrArange4)
 `````
-
+Output : 
+`````Python
+[0 1 2 3 4 5 6 7 8 9]
+[2 3 4 5 6 7 8]
+[ 2  5  8 11]
+[1. 3. 5. 7. 9.]
+`````
 **> np.linspace**
 Method ini mirip dengan `np.arange`, namun perbedaannya ada di parameter step-nya. Apabila step pada `np.arange` dideklarasikan secara manual, maka step pada `np.linspace` dibuat secara otomatis berdasarkan 'banyak data yang diinginkan' dari start hingga stop. Semakin banyak data yang diinginkan, maka semakin kecil pula stepnya dan sebaliknya. Perhatikan format berikut:
 
@@ -474,8 +452,84 @@ Note: Fungsi-fungsi di atas juga berlaku untuk array multidimensi.
 ## 3.3 Cara Mengakses Elemen pada Array
 
 Data pada `array` dapat diakses dengan cara yang sama sebagaimana halnya `list`.
+# 4. SET
+Set adalah salah satu struktur data dalam Python yang digunakan untuk menyimpan kumpulan nilai atau elemen, dengan sifat-sifat unik dan tidak berurutan (unordered). Set hanya dapat menyimpan nilai atau elemen yang unik, artinya tidak ada nilai duplikat dalam sebuah set. Set dalam Python mirip dengan himpunan matematika, dimana set terdiri dari elemen-elemen yang tidak terurut dan tidak memiliki indeks.
 
-# 4. Tuple
+Keuntungan menggunakan set adalah karena sifatnya yang hanya menyimpan nilai unik, maka set dapat digunakan untuk melakukan operasi matematika seperti gabungan (union), irisan (intersection), dan perbedaan (difference) antara dua set. Selain itu, set juga dapat digunakan untuk memeriksa keanggotaan suatu elemen dalam sebuah set dengan cepat.
+
+## 4.1 Deklarasi Set
+Set pada Python dideklarasikan dengan menggunakan kurung kurawal "{}" dan elemennya dipisahkan dengan tanda koma.
+Contoh deklarasi set:
+`````Python
+my_set = {1, 2, 3, 4, 5}
+print(my_set)
+`````
+Output :
+`````Python
+{1, 2, 3, 4, 5}
+`````
+## 4.2 Cara mengakses Set
+Set pada Python tidak terurut, sehingga tidak dapat diakses menggunakan indeks seperti pada list atau tuple. Namun, elemen-elemen pada set dapat diakses menggunakan loop for.
+
+Contoh:
+`````Python
+my_set = {1, 2, 3, 4, 5}
+
+# Menggunakan loop for untuk mengakses elemen pada set
+for element in my_set:
+    print(element)
+`````
+Output :
+`````Python
+1
+2
+3
+4
+5
+`````
+## 4.3 Method dan Fungsi pada Set
+Berikut adalah beberapa method dan fungsi yang sering digunakan dalam set:
+|Fungsi|Deskripsi|
+|------|---------|
+|add()|Menambahkan elemen baru ke dalam set|
+|clear()|Menghapus semua elemen dalam set|
+|copy()|Membuat salinan dari set|
+|difference()|Mengembalikan set yang berisi elemen yang terdapat di set pertama tetapi tidak di set kedua
+|discard()|Menghapus elemen tertentu dari set|
+|intersection()|Mengembalikan set yang berisi elemen yang terdapat di kedua set|
+|isdisjoint()|Memeriksa apakah dua set tidak memiliki elemen yang sama|
+|issubset()|Memeriksa apakah set pertama merupakan subset dari set kedua|
+|issuperset()|Memeriksa apakah set pertama merupakan superset dari set kedua|
+|pop()|Menghapus dan mengembalikan elemen acak dari set|
+|remove()|Menghapus elemen tertentu dari set|
+|symmetric_difference()|Mengembalikan set yang berisi elemen yang hanya terdapat di salah satu set|
+|union()|Mengembalikan set yang berisi semua elemen dari kedua set|
+
+`````Python
+my_set = {1, 2, 3, 4, 5}
+my_set.add(6)
+print(my_set)
+
+my_set.update([6, 7, 8])
+print(my_set)
+
+my_set.remove(3)
+print(my_set)
+
+my_set1 = {1, 2, 3}
+my_set2 = {3, 4, 5}
+my_set3 = my_set1.union(my_set2)
+print(my_set3)
+
+`````
+Output :
+`````Pyhton
+{1, 2, 3, 4, 5, 6}
+{1, 2, 3, 4, 5, 6, 7, 8}
+{1, 2, 4, 5}
+{1, 2, 3, 4, 5}
+`````
+# 5. Tuple
 Tuple adalah salah satu jenis urutan data (sequence) pada Python yang digunakan untuk menyimpan kumpulan nilai yang bersifat immutable (tidak bisa diubah setelah dibuat). Setiap nilai atau elemen pada tuple diidentifikasi dengan sebuah indeks yang dimulai dari 0.
 
 ![Data Structures Tuples](https://i.ytimg.com/vi/kWH97S9PeNw/maxresdefault.jpg)
@@ -484,7 +538,7 @@ Beberapa kelebihan dari tuple adalah:
 2. Dapat digunakan sebagai key pada dictionary karena bersifat immutable.
 3. Lebih cepat dalam pengaksesannya daripada list karena tersimpan secara berurutan di memori.
 
-## 4.1 Deklarasi Tuple
+## 5.1 Deklarasi Tuple
 Tuple adalah urutan data (sequence) pada Python yang mirip dengan list, namun tidak bisa diubah setelah dibuat. Tuple dideklarasikan dengan menggunakan tanda kurung () dan elemen-elemennya dipisahkan dengan tanda koma.
 
 Contoh deklarasi tuple:
@@ -504,7 +558,7 @@ Output
 (1, 2, 3, 4, 5)
 ('apple', 1, True, 3.14)
 `````
-## 4.2 Cara Mengakses Tuple
+## 5.2 Cara Mengakses Tuple
 Kita dapat mengakses elemen pada tuple dengan menggunakan indeks yang dimulai dari 0. Contohnya sebagai berikut:
 `````Python
 # Mendeklarasikan sebuah tuple
@@ -553,7 +607,7 @@ Output :
 TypeError: 'tuple' object does not support item assignment
 `````
 
-## 4.3 Method dan Fungsi pada Tuple
+## 5.3 Method dan Fungsi pada Tuple
 Sama seperti list, tuple juga memiliki fungsi dan method yang bisa kita gunakan seperti berikut:
 |Fungsi|Penulisan|Deskripsi|
 |------|---------|---------|
@@ -604,12 +658,12 @@ Output
 
 
 
-# 5. Dictionary
+# 6. Dictionary
 Dictionary adalah salah satu jenis tipe data pada Python yang digunakan untuk menyimpan pasangan key-value. Dalam dictionary, setiap elemen memiliki key yang unik dan tidak boleh duplikat. Key pada dictionary bersifat immutable, artinya tidak dapat diubah setelah dideklarasikan. Sedangkan value pada dictionary bisa berupa tipe data apa saja, bahkan bisa berupa dictionary lagi.
-											![Data Structures Dictionarys](https://i0.wp.com/4.bp.blogspot.com/-_rW1tVZi9dI/Wdnc3Z0_J9I/AAAAAAAADas/llVq3RXrtTU3PbLPQtHvm_RtoC-1hTKTQCEwYBhgL/s1600/dictionarypy.jpg?ssl=1)
+																		![Data Structures Dictionarys](https://i0.wp.com/4.bp.blogspot.com/-_rW1tVZi9dI/Wdnc3Z0_J9I/AAAAAAAADas/llVq3RXrtTU3PbLPQtHvm_RtoC-1hTKTQCEwYBhgL/s1600/dictionarypy.jpg?ssl=1)
 Dictionary sangat berguna untuk menyimpan data yang membutuhkan akses dengan cepat, karena data pada dictionary diakses dengan menggunakan key yang unik. Selain itu, dictionary juga bisa digunakan untuk memodelkan data yang kompleks dengan lebih mudah.
 
-## 5.1 Deklarasi Dictionary
+## 6.1 Deklarasi Dictionary
 Untuk mendeklarasikan sebuah dictionary pada Python, kita bisa menggunakan kurung kurawal `{}` dan memasukkan pasangan key-value yang dipisahkan oleh tanda `:`. Contoh deklarasi dictionary adalah sebagai berikut:
 `````Python
 # Mendeklarasikan sebuah dictionary kosong
@@ -644,7 +698,7 @@ Output :
 `````
 
 
-## 5.2 Cara Mengakses Dictionary 
+## 6.2 Cara Mengakses Dictionary 
 Untuk mengakses nilai pada sebuah dictionary, kita dapat menggunakan key yang dimiliki oleh nilai tersebut. Contohnya adalah sebagai berikut:
 `````Python
 # Mendeklarasikan sebuah dictionary
@@ -678,7 +732,7 @@ Output :
 Output: John
 Output: None
 `````
-## 5.3 Method dan Fungsi pada Dictionary
+## 6.3 Method dan Fungsi pada Dictionary
 Berikut adalah beberapa method dan fungsi yang sering digunakan pada dictionary beserta penjelasannya dan contoh penggunaannya:
 
 ### Method
