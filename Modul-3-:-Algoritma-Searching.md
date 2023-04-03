@@ -20,3 +20,21 @@ Terkadang kita membutuhkan suatu metode pencarian yang lebih cepat dari `in` ope
 
 Pada ilustrasi di atas Linear Searching akan melakukan pencarian pada setiap data pada baris data dari awal hingga akhir. Dengan metode seperti itu maka Linear Searching setidaknya membutuhkan N langkah untuk case terburuk dan 1 langkah untuk case terbaik. 
 
+Adapun untuk implementasi kode pemograman dari **Linear Searching** adalah sebagai berikut:
+```Python
+angka = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+
+cari = int(input())
+ketemu = -1
+for i in angka:
+    if (i == cari):
+        ketemu = 1
+
+if (ketemu == 1):
+    print("ketemu")
+else:
+    print("gak ketemu")
+```
+## 1.2 Binary Search
+
+
