@@ -33,7 +33,9 @@ Diberikan sebuah array $A[low..high]$ , maka algoritmanya akan berjalan seperti 
 - `conquer` : urutkan dua partisi array $A[low..(pivot - 1)]$ dan $A[(pivot+1)..high]$ menggunakan *recursive call*.
 - `combine` : Apabila kedua partisi array sudah terurut,  maka hentikan proses rekursif karena semua elemen array sudah pasti terurut juga.
 
-Algoritma ini relatif lebih efektif daripada algoritma sorting lainnya karena berjalan dalam kompleksitas waktu $O(N\ log\ N)$ pada kasus rata-rata dan $O(N^2)$ pada kasus terburuk untuk array berukuran $N$ element. Sebagai gambaran kasar, apabila kita memiliki list sepanjang 100 elemen tak terurut, maka kita dapat mengurutkan list tersebut menggunakan kurang lebih $100 \times log(100)\approx 664$  langkah komputasi pada kasus rata-rata. Pada kasus terburuk (urutan elemen-elemen list benar-benar acak-acakan) , kira memerlukan sebanyak $100\times 100=10000$ langkah komputasi. 
+Algoritma ini relatif lebih efektif daripada algoritma sorting lainnya karena berjalan dalam kompleksitas waktu $O(N\ log\ N)$ pada kasus rata-rata dan $O(N^2)$ pada kasus terburuk untuk array berukuran $N$ element.
+
+Sebagai gambaran kasar, apabila kita memiliki list sepanjang 100 elemen tak terurut, maka kita dapat mengurutkan list tersebut menggunakan kurang lebih $100 \times log(100)\approx 664$  langkah komputasi pada kasus rata-rata. Pada kasus terburuk (urutan elemen-elemen list benar-benar acak-acakan) , kira memerlukan sebanyak $100\times 100=10000$ langkah komputasi. 
 
 Sebagai catatan, kompleksitas $O(N\ log\ N)$ merupakan kompleksitas terbaik untuk algoritma sorting dibandingkan dengan algoritma sorting lainnya.
 
