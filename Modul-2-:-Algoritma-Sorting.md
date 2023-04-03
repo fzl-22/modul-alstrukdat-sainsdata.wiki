@@ -26,7 +26,7 @@ Tetapi, perlu digarisbawahi bahwa pada modul ini **kita tidak belajar untuk mema
 
 Algoritma Quick Sort merupakan salah satu algoritma pengurutan yang memanfaatkan konsep `divide and conquer`, yaitu konsep untuk menyelesaikan suatu permasalahan dengan cara **membagi permasalahan** (*divide*) tersebut menjadi bagian yang lebih kecil, kemudian **menyelesaikannya satu-persatu** (*conquer*). Setelah itu, **digabung menjadi satu** (*combine*). Selain itu, algoritma ini juga memanfaatkan implementasi `rekursif` di dalamnya.
 
-Diberikan sebuah array $A[low..high]$ , maka algoritmanya akan berjalan seperti berikut:
+Diberikan sebuah array $A[low..high]$ ($low$ merupakan indeks pertama dan $high$ merupakan index terakhir), maka algoritmanya akan berjalan seperti berikut:
 - `divide` : Dilakukan partisi pada array $A[low..high]$ untuk membaginya menjadi dua berdasarkan suatu index $pivot$ (dalam modul ini, yaitu index paling akhir dari $A$), yaitu 
 	- $A[low..(pivot - 1)]$, dan
 	- $A[(pivot+1)..high]$
