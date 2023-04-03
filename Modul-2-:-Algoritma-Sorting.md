@@ -67,9 +67,9 @@ def partition(A, low, high):
 
 Untuk melakukan `conquering`, langkah-langkahnya adalah sebagai berikut:
 1. Cari `pivot_index` yang membagi dua array `A` dengan semua nilai yang kurang dari atau sama dengan `A[pivot_index]` berada di sebelah kiri `pivot_index` dan semua nilai yang lebih dari atau sama dengan `A[pivot_index]` berada di sebelah kanan `pivot_index`. Note: nilai ini sudah didapatkan dari fungsi `partition`.
-2. Lakukan `recursive call` fungsi `quickSort` untuk partisi di sebelah kiri dari `index_pivot`
-3. Lakukan `recursive call` fungsi `quickSort` untuk partisi di sebelah kanan dari `index_pivot`
-4. Apabila, semua elemen sudah terurut, maka `recursive call` akan berhenti (*combining*)
+2. Lakukan *recursive call* fungsi `quickSort` untuk partisi di sebelah kiri dari `index_pivot`
+3. Lakukan *recursive call* fungsi `quickSort` untuk partisi di sebelah kanan dari `index_pivot`
+4. Apabila, semua elemen sudah terurut, maka *recursive call* akan berhenti (*combining*)
 
 Berikut adalah implementasinya menggunakan Python:
 `````Python
