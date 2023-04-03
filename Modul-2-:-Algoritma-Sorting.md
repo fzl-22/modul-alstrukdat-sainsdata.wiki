@@ -37,7 +37,7 @@ Diberikan sebuah array $A[low..high]$ ($low$ merupakan indeks pertama dan $high$
 
 Algoritma ini relatif lebih efektif daripada algoritma sorting lainnya karena berjalan dalam kompleksitas waktu $O(N\ log\ N)$ pada kasus rata-rata dan $O(N^2)$ pada kasus terburuk untuk array berukuran $N$ element.
 
-Sebagai gambaran kasar, apabila kita memiliki list sepanjang 100 elemen tak terurut, maka kita dapat mengurutkan list tersebut menggunakan kurang lebih $100 \times log(100)\approx 664$  langkah komputasi pada kasus rata-rata. Pada kasus terburuk (urutan elemen-elemen list benar-benar acak-acakan) , kita memerlukan sebanyak $100\times 100=10000$ langkah komputasi. 
+Sebagai gambaran kasar, apabila kita memiliki list sepanjang 100 elemen tak terurut, maka kita dapat mengurutkan list tersebut menggunakan kurang lebih $100 \times log(100)\approx 664$  langkah komputasi pada kasus rata-rata. Pada kasus terburuk (ketika array input sudah terurut, mau tau kenapa? Kita bahas di luar kelas aja wkwk) , kita memerlukan sebanyak $100\times 100=10000$ langkah komputasi. 
 
 Sebagai catatan, kompleksitas $O(N\ log\ N)$ merupakan kompleksitas terbaik untuk algoritma sorting dibandingkan dengan algoritma sorting lainnya.
 
