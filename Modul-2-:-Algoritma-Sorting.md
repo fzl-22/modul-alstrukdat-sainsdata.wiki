@@ -22,6 +22,8 @@ Tetapi, perlu digarisbawahi bahwa pada modul ini **kita tidak belajar untuk mema
 
 # 1. Algoritma Quick Sort
 
+## 1.1 Pendahuluan Quick Sort
+
 Algoritma Quick Sort merupakan salah satu algoritma pengurutan yang memanfaatkan konsep `divide and conquer`, yaitu konsep untuk menyelesaikan suatu permasalahan dengan cara **membagi permasalahan** (*divide*) tersebut menjadi bagian yang lebih kecil, kemudian **menyelesaikannya satu-persatu** (*conquer*). Setelah itu, **digabung menjadi satu** (*combine*). Selain itu, algoritma ini juga memanfaatkan implementasi `rekursif` di dalamnya.
 
 Diberikan sebuah array $A[low..high]$ , maka algoritmanya akan berjalan seperti berikut:
@@ -39,7 +41,7 @@ Sebagai gambaran kasar, apabila kita memiliki list sepanjang 100 elemen tak teru
 
 Sebagai catatan, kompleksitas $O(N\ log\ N)$ merupakan kompleksitas terbaik untuk algoritma sorting dibandingkan dengan algoritma sorting lainnya.
 
-## 1.1 Cara Kerja
+## 1.1 Cara Kerja Algoritma Quick Sort
 
 Dalam implementasinya, terdapat 2 fungsi untuk menjalankan algoritma Quick Sort, yaitu fungsi untuk melakukan *dividing* (kita beri nama `partition`) dan fungsi untuk melakukan *conquering* dan `combining` (kita beri nama `quickSort` itu sendiri). Fungsi `partition` dan `quickSort` keduanya mengambil 3 parameter, yaitu; `A` sebagai array, `low` sebagai index paling awal `A`, dan `high` sebagai index paling akhir `A`. 
 
