@@ -28,7 +28,8 @@ Diberikan sebuah array $A[low..high]$ , maka algoritmanya akan berjalan seperti 
 - `divide` : Dilakukan partisi pada array $A[low..high]$ untuk membaginya menjadi dua berdasarkan suatu index $pivot$ (dalam modul ini, yaitu index paling akhir dari $A$), yaitu 
 	- $A[low..(pivot - 1)]$, dan
 	- $A[(pivot+1)..high]$
-  sedemikian sehingga semua elemen pada $A[low..(pivot - 1)]$ lebih kecil atau sama dengan $A[pivot]$. Serta nilai $A[pivot]$ lebih kecil atau sama dengan semua elemen pada $A[(pivot+1)..high]$. 
+  
+sedemikian sehingga semua elemen pada $A[low..(pivot - 1)]$ lebih kecil atau sama dengan $A[pivot]$. Serta nilai $A[pivot]$ lebih kecil atau sama dengan semua elemen pada $A[(pivot+1)..high]$. 
 - `conquer` : urutkan dua partisi array $A[low..(pivot - 1)]$ dan $A[(pivot+1)..high]$ menggunakan *recursive call*.
 - `combine` : Apabila kedua partisi array sudah terurut,  maka hentikan proses rekursif karena semua elemen array sudah pasti terurut juga.
 
