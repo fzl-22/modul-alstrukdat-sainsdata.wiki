@@ -113,6 +113,33 @@ else:
     print("tidak ditemukan")
 ```
 ## 1.4 Interpolation Search
-## Fibonacchi Search
+```Python
+def interpolate_search(arr, x):
+    low = 0
+    high = len(arr) - 1
+    mid = low + ((high - low)//(arr[high] - arr[low])) * (x-arr[low])
+
+    while low <= high:
+        mid = low + ((high - low)//(arr[high] - arr[low])) * (x-arr[low])
+        if arr[mid] < x:
+            low = mid + 1
+        elif arr[mid] > x:
+            high = mid - 1
+        else:
+            return mid
+
+    return -1
+
+arr = [2, 3, 4, 10, 40]
+x = 10
+
+result = interpolate_search(arr, x)
+
+if result != -1:
+    print(f"{x} ketemu di index {result}")
+else:
+    print(f"{x} tidak ketemu")
+```
+## 1.5 Fibonacchi Search
 
 
