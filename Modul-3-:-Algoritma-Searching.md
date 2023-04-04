@@ -76,6 +76,42 @@ else:
 ```
 
 ## 1.3 Jump Search
+Algoritma selanjutnya mirip dengan kombinasi dari Binary Search dan Linear Search. Kemiripan tersebut karena jump search melakukan pencarian dengan melompati beberapa data sekaligus mirip dengan Binary Searcg dan melakuan pengecekan ke setiap data setelahnya mirip Linear Search. Untuk lebih jelasnya perhatikan langkah - langkah berikut:
+1. Algoritma melakukan pengecekan terhadap indeks 0 dari data.
+2. Jika data awal bukan data yang dicari maka pencarian akan langsung dilanjutkan dengan meloncati data sejumlah akar(n) dengan n merupakan panjang data.
+3. Dilakukan pengecekan apakah data yang dicari lebih beasr atau lebih kecil dari data yang diakses saat ini. 
+4. Jika lebih besar maka pencarian akan dilanjutkan dengan meloncati sejumlah akar(n) data kembali. Namun, jika lebih kecil atau sama dengan maka pencarian akan dilakukan dengan linear search secara mundur hingga ditemukan data yang dicari.
+
+Adapun berikut merupakan ilustrasi dari Jump Search:
+
+![](https://harkishen-singh.github.io/jump-search-visualisation/this.gif)
+
+Berikut implementasi dari Jump Search pada Python:
+```Python
+import math
+
+def JumpSearch(arr, x):
+    start = 0
+    end = int(math.sqrt(len(arr)))
+    while (arr[end] < x and start < len(arr)):
+        start = end
+        end += end
+        if (end > len(arr) - 1):
+            end = len(arr) - 1
+            break
+    for i in range(end, start - 1, -1):
+        if (arr[i] == x):
+            return i
+    return - 1
+
+angka = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+x = int(input())
+cari = JumpSearch(angka, x)
+if (cari != -1):
+    print(f'{x} ditemukan di indeks {cari}')
+else:
+    print("tidak ditemukan")
+```
 ## 1.4 Interpolation Search
 ## Fibonacchi Search
 
