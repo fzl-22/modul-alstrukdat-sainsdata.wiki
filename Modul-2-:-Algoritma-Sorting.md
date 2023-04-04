@@ -43,8 +43,8 @@ def bubbleSort(A):
 			if A[j] > A[j + 1]: # coba ganti tandanya menjadi <, apa yang terjadi?
 				A[j], A[j + 1] = A[j + 1], A[j]
 				swapped = True
-	if not swapped:
-	break
+		if not swapped:
+			break
 
 A = [9, -3, 5, 2, 6, 8, -6, 1, 3]
 bubbleSort(A)
