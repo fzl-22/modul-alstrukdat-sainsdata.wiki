@@ -36,5 +36,8 @@ else:
     print("gak ketemu")
 ```
 ## 1.2 Binary Search
+## 1.3 Jump Search
+## 1.4 Interpolation Search
+## Fibonacchi Search
 
 
