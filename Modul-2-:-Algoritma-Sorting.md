@@ -19,7 +19,9 @@ myList.sort(reverse=True) # descending
 
 Tetapi, perlu digarisbawahi bahwa pada modul ini **kita tidak belajar untuk memanggil fungsi/method**. Melainkan kita akan **belajar membuat fungsi sendiri untuk melakukan pengurutan** menggunakan beberapa algoritma berikut:
 1. Bubble Sort
-2. Quick Sort
+2. Insertion Sort
+3. Quick Sort
+4. Merge Sort
 
 # 1. Algoritma Bubble Sort
 
