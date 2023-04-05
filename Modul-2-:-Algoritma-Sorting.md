@@ -34,6 +34,7 @@ Algoritma bubble sort merupakan algoritma sorting yang idenya paling sederhana, 
 6. Jika tidak ada swapping sama sekali setelah perulangan pada poin 3 (artinya variabel `swapped` tetap bernilai `False`), maka hentikan looping pada poin 1 karena setiap elemen sudah jelas terurut.
 
 Berikut adalah ilustrasi langkah-langkah algoritma *bubble sort*:
+
 ![](https://camo.githubusercontent.com/5776edac7bc7728db7829c20a79449aa17bcd0da80914f8a365cc310c1429d06/68747470733a2f2f75706c6f61642e77696b696d656469612e6f72672f77696b6970656469612f636f6d6d6f6e732f632f63382f427562626c652d736f72742d6578616d706c652d33303070782e6769663f3230313331313039313931363037)
 
 Berikut adalah implementasinya dalam Python:
@@ -166,6 +167,7 @@ print(A)
 `````
 
 List di atas diproses seperti yang digambarkan oleh gambar di bawah ini:
+
 ![](https://user-images.githubusercontent.com/94579033/211184924-13aa1cc6-fabd-4cf0-ae0e-60856d86a04a.png)
 
 # 4. Algoritma Merge Sort
