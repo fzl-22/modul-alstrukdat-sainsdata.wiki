@@ -78,6 +78,8 @@ Seperti pada namanya, algoritma ini menerapkan konsep penyelipan (*insertion*) s
 	- kartu di tangan kanan = []
 6. Algoritma selesai, didapatkan urutan kartu secara ascending di tangan kiri.
 
+![](https://upload.wikimedia.org/wikipedia/commons/9/9c/Insertion-sort-example.gif)
+
 Apabila diimplementasikan dalam bahasa Python, maka kode programnya akan menjadi seperti berikut:
 `````Python
 def insertionSort(A):
