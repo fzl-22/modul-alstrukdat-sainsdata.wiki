@@ -140,8 +140,8 @@ def partition(A, low, high):
 	i = low - 1
 	for j in range(low, high):
 		if A[j] >= pivot: # coba ganti tandanya menjadi <=, apa yang terjadi?
-		i = i + 1
-		A[i], A[j] = A[j], A[i]
+		    i = i + 1
+		    A[i], A[j] = A[j], A[i]
 	A[i + 1], A[high] = A[high], A[i + 1]
 	return i + 1
 ``````
