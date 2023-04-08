@@ -10,7 +10,7 @@ Output:
 ```
 True
 ```
-Pada cara di atas, kita telah dipermudah untuk mencari data dengan menggunakan `in` operator. Di belakang in operator terdapat sebuah algoritma yang berjalan untuk mencari data yang diinginkan. 
+Pada cara di atas, kita telah dipermudah untuk mencari data dengan menggunakan `in` operator. Di belakang in operator terdapat sebuah algoritma yang berjalan untuk mencari data yang diinginkan yang mana menggunakan Linear atau Sequential Search. 
 
 Terkadang kita membutuhkan suatu metode pencarian yang lebih cepat dari `in` operator. Untuk menjawab kebutuhan tersebut maka terdapat beberapa jenis **Searching Algorithm** yang dapat digunakan. Pada pembahasan kali ini jenis dari **Searching Algorithm** yang akan dibahas adalah **Linear Search** dan **Binary Search** 
 ## 1.1 Linear Search
