@@ -215,3 +215,26 @@ B * B_INVERS :
  [0. 1. 0.]
  [0. 0. 1.]]
 ```
+
+## 2.6 Determinan Matriks
+Determinan matriks merupakan sebuah bilangan yang dapat dihasilkan oleh matriks persegi. Nilai determinan ini dapat digunakan untuk menentukkan apakah sebuah matriks persegi memiliki invers atau tidak yaitu jika determinan matriks persegi = 0 maka dapat dipastikan bahwa matriks tersebut tidak memiliki invers meskipun matriksnya berbentuk persegi. 
+
+Untuk mencari nilai determinan matriks pada python dapat dilakukan dengan `np.linalg.det(matriks)`:
+```Python
+# Definisikan matriks
+A = np.array([[3, 4], [5, 6]])
+
+# Hitung determinan matriks
+det_A = np.linalg.det(A)
+
+# Tampilkan hasil
+print("Matriks A:\n", A)
+print("Determinan A: ", det_A)
+```
+Output:
+```
+Matriks A:
+ [[3 4]
+  [5 6]]
+Determinan A:  -2.0000000000000018
+```
