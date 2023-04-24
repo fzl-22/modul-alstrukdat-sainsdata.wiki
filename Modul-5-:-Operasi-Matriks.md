@@ -150,7 +150,7 @@ Tranpose matriks adalah bentuk manipulasi matriks dengan merubah baris menjadi k
 
 ![](https://awsimages.detik.net.id/community/media/visual/2021/10/18/contoh-penyelesaian-soal-matriks-transpose.jpeg?w=552)
 
-Untuk melakukannya pada numpy maka cukup mudah, hanya gunakan method `tranpose`. Contoh:
+Untuk melakukannya pada numpy maka cukup mudah, hanya gunakan method `tranpose` atau `T`. Contoh:
 ```Python
 B = np.array([  [7, 8, 9, 10], 
                 [11, 12, 13, 14], 
@@ -159,6 +159,8 @@ B = np.array([  [7, 8, 9, 10],
 print(B,end="\n\n")
 
 print(B.transpose(),end="\n\n")
+
+print(B.T,end="\n\n")
 ```
 Output:
 ```
@@ -170,6 +172,46 @@ Output:
  [ 8 12 16]
  [ 9 13 17]
  [10 14 18]]
+
+[[ 7 11 15]
+ [ 8 12 16]
+ [ 9 13 17]
+ [10 14 18]]
 ```
 
 ## 2.5 Invers Matriks
+Matriks invers secara sederhana dapat disebut dengan matriks kebalikan. Namun, untuk mencari invers matriks tidak sesederhana membalikkan posisi dari element matriks seperti transpose. Matriks invers sendiri dapat diketahui dengan jika matriks dikalikan dengan inversnya maka akan menghasilkan matriks identitas. Lantas apa itu matriks identitas? sederhannya maatriks identitas adalah matriks yang diagonalnya memiliki nilai 1 dan sisanya bernilai 0.
+
+![](https://afrizatul.com/wp-content/uploads/2022/11/image-6.png) 
+
+Untuk mencari invers dari matriks melalui jalur pemrograman maka dapat dilakukan dengan menggunakan method `np.linalg.inv`. Namun perlu diketahui, matriks yang dapat diinvers hanya matriks persegi atau jumlah baris sama dengan jumlah kolomnya dan determinannya tidak 0. Contoh:
+```Python
+B = np.array([  [1, 2, 3], 
+                [11,1, 5], 
+                [23, 4, 21]])
+
+C = np.linalg.inv(B)
+
+identity = np.dot(B,C)
+
+print("B :\n",B)
+print("\nB_INVERS :\n",C)
+print("\nB * B_INVERS :\n",identity)
+```
+Output:
+```
+B :
+ [[ 1  2  3]
+ [11  1  5]
+ [23  4 21]]
+
+B_INVERS :
+ [[-0.00595238  0.17857143 -0.04166667]
+ [ 0.69047619  0.28571429 -0.16666667]
+ [-0.125      -0.25        0.125     ]]
+
+B * B_INVERS :
+ [[1. 0. 0.]
+ [0. 1. 0.]
+ [0. 0. 1.]]
+```
