@@ -144,3 +144,32 @@ Output:
  [44 60]]
 ```
 Dapat dilihat bahwa hasil dari output `dot` dan `@` berbeda dengan menggunakan `*` saja. Untuk itulah kita harus menggunakan `dot` atau `@` ketika ingin mengalikan matriks.
+
+## 2.4 Tranpose Matriks
+Tranpose matriks adalah bentuk manipulasi matriks dengan merubah baris menjadi kolom dan sebaliknya. Contoh:
+
+![](https://awsimages.detik.net.id/community/media/visual/2021/10/18/contoh-penyelesaian-soal-matriks-transpose.jpeg?w=552)
+
+Untuk melakukannya pada numpy maka cukup mudah, hanya gunakan method `tranpose`. Contoh:
+```Python
+B = np.array([  [7, 8, 9, 10], 
+                [11, 12, 13, 14], 
+                [15, 16, 17, 18]])
+
+print(B,end="\n\n")
+
+print(B.transpose(),end="\n\n")
+```
+Output:
+```
+[[ 7  8  9 10]
+ [11 12 13 14]
+ [15 16 17 18]]
+
+[[ 7 11 15]
+ [ 8 12 16]
+ [ 9 13 17]
+ [10 14 18]]
+```
+
+## 2.5 Invers Matriks
