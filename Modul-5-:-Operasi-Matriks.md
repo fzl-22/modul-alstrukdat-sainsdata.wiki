@@ -238,3 +238,38 @@ Matriks A:
   [5 6]]
 Determinan A:  -2.0000000000000018
 ```
+
+## 2.7 Penyelesaian Permasalahan Persamaan Linear dengan Matriks
+Matriks dapat menyelesaikan permasalahan persamaan linear yaitu pencarian solusi dengan mencari nilai dari variabel yang menyusun sebuah persamaan. Contoh persamaan linear adlaah sebagai berikut:
+
+![](https://asset.kompas.com/crops/ve5s0uT_K2eJdLWOmc-eq-PHIwk=/1x0:323x161/780x390/data/photo/2021/12/15/61b9c28f327de.jpg)
+
+Dengan menggunakan numpy maka permasalahan tersebut sangat mudah untuk diselesaikan, yaitu dengan method `np.linalg.solve`. Untuk menggunakannya maka perhatikan contoh berikut:
+```Python
+# Misalkan kita memiliki persamaan:
+# 3x + 2y - z = 1
+# x - y + 2z = -2
+# 2x + y + 3z = 3
+
+# Matriks koefisien
+A = np.array([[2, -2, -2], [1, -6, -3], [3, 2, 1]]) # bagian yang mengandung variabel
+
+# Vektor hasil
+B = np.array([9, -28, 16]) # hasil persamaan
+
+# Menyelesaikan sistem persamaan linear
+X = np.linalg.solve(A, B)
+
+# Menampilkan solusi
+print("Solusi:")
+print("x =", X[0])
+print("y =", X[1])
+print("z =", X[2])
+```
+Output:
+```
+Solusi:
+x = 2.0
+y = 12.5
+z = -15.0
+```
