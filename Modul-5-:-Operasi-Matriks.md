@@ -12,13 +12,12 @@ Eh salah😅
 Dapat kita lihat pada contoh di atas, matriks adalah sekumpulan nilai dalam bentuk 2 dimensi yang disusun dalam baris dan kolom. Dalam implementasinya di python, kita akan menggunakan array multimensional pada numpy yang telah dipelajari pada pertemuan sebelumnya. Adapun yang akan kita pelajari hari ini terdiri dari:
 1. Membuat matriks
 2. Operasi matriks dengan bilangan skalar
-3. Penjumlahan matriks
-4. Pengurangan matriks
-5. Perkalian matriks
-6. Transpose matriks
-7. Invers matriks
-8. Determinan matriks
-9. Penyelesaian persamaan linear menggunakan matriks
+3. Penjumlahan dan Pengurangan Matriks
+4. Perkalian matriks
+5. Transpose matriks
+6. Invers matriks
+7. Determinan matriks
+8. Penyelesaian persamaan linear menggunakan matriks
 
 # 2. Operasi Matriks
 ### 2.1 Membuat Matriks
@@ -72,3 +71,76 @@ pembagian   =
  [1.25       1.         0.83333333]]
 ```
 Dapat dilihat dari output di atas hasil dari operasi skalar adalah sebuah matriks dengan jumlah anggota yang sama dengan nilai tiap - tiap anggotanya telah dikenai operasi matematika dengan nilai skalar yang pada kasus di atas adalah `5`.
+## 2.3 Penjumlahan dan Pengurangan Matriks
+Penjumlahan pada matriks memiliki aturan yaitu matriks yang dijumlahkan haruslah memiliki bentuk yang sama atau memiliki jumlah baris dan kolom yang sama. Hal tersebut dikarenakan operasi penjumlahan dan pengurangan antar matriks dilakukan dengan menjumlahkan penjumlahan atau pengurangan antar elemen yang memiliki posisi yang sama. Agar lebih jelas perhatikan ilustrasi berikut:
+
+![](https://www.belajarmtk.com/wp-content/uploads/2020/09/penjumlahan-matriks-A-dan-matriks-B.jpg)
+
+Dapat dilihat pada ilustrasi di atas bahwa penjumlahan dilakukan antar element yang memiliki anggota yang sama. Untuk mengimplementasikan hal tersebut di dalam pemrograman kita bisa melakukannya dengan `a + b` saja atau menjumlahkan matriks pada python dapat menggunakan method `add` pada numpy:
+```Python
+np.add(matriks1,matriks2)
+
+# Contoh:
+np.add(np.matrix([[1,2,3],[4,5,6]]),np.matrix([[7,8,9],[10,11,12]]))
+np.add(np.add(np.array([[1,2,3],[4,5,6]]), np.matrix([[7,8,9],[10,11,12]])),np.matrix([[1,1,1],[1,1,1]]))
+```
+Contoh:
+```
+matrix([[ 8, 10, 12],
+        [14, 16, 18]])
+
+matrix([[ 9, 11, 13],
+        [15, 17, 19]])
+```
+Untuk mengurangi antar matriks maka dapat dilakukan dengan method `subtract`.
+```Python
+np.subtract(matriks1,matriks2)
+
+# Contoh:
+np.subtract(np.matrix([[1,2,3],[4,5,6]]),np.matrix([[7,8,9],[10,11,12]]))
+np.subtract(np.subtract(np.array([[1,2,3],[4,5,6]]), np.matrix([[7,8,9],[10,11,12]])),np.matrix([[1,1,1],[1,1,1]]))
+```
+Output:
+```
+matrix([[-6, -6, -6],
+        [-6, -6, -6]])
+
+matrix([[-7, -7, -7],
+        [-7, -7, -7]])
+```
+Sebenarnya kita dapat melakukan penjumlahan terhadap matriks yang memiliki dimensi yang berbeda pada numpy, namun hal tersebut menyalahi aturan dari operasi matriks yang sebenarnya.
+
+## 2.3 Perkalian Matriks
+Perkalian pada matriks adalah sesuatu yang berbeda dengan penjumlahan/pengurangan. Hal tersebut karena aturan dari perkalian matriks pertama adalah jumlah baris dari matriks pengali haruslah sama dengan jumlah kolom matriks yang akan dikalikan. Agar lebih jelas maka perhatikan ilustrasi berikut:
+
+![](https://www.belajarmtk.com/wp-content/uploads/2020/10/Jawaban-perkalian-dua-matriks.jpg)
+
+Dapat dilihat pada gambar di atas, matriks hasil pada posisi [0,0] berasal dari penjumlahan pengalian antar element yang kemudian dijumlahkan sehingga matriks hasil dari perkalian akan memiliki jumlah baris yang sama dengan matriks a dan jumlah kolom yang sama dengan matriks b. Contoh jika matriks a berukuran `2x3` dan b berukuran `3x4` maka akan mengasilkan matriks baru dengan ukuran `2x4`
+
+Pada gambar di atas dijelaskan bahwa perkalian pada matriks tidak dilakukan dengan mengalikan antar element yang memiliki indeks yang sama sehingga hasil yang akan didapatkan dengan hanya melakukan `a * b` adalah hasil yang bernilai salah karena `a * b` akan mengalikan antar element matriks saja. Namun untuk mengalikan matriks dapat menggunakan method numpy yaitu dot atau dengan simbol `@`. Hal tersebut dapat dibuktikan sebagai berikut:
+```Python
+A = np.array([  [1, 2], 
+                [4, 5]]) #matriks 2x2
+
+B = np.array([  [7, 8], 
+                [11, 12]]) #matriks 2x2
+
+C = np.dot(A, B)  # menggunakan fungsi np.dot()
+D = A @ B         # menggunakan operator "@"
+
+print(C,end='\n\n')
+print(D,end='\n\n')
+print(A * B)
+```
+Output:
+```
+[[29 32]
+ [83 92]]
+
+[[29 32]
+ [83 92]]
+
+[[ 7 16]
+ [44 60]]
+```
+Dapat dilihat bahwa hasil dari output `dot` dan `@` berbeda dengan menggunakan `*` saja. Untuk itulah kita harus menggunakan `dot` atau `@` ketika ingin mengalikan matriks.
