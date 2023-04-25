@@ -3,45 +3,24 @@ Seperti yang pernah dijelaskan pada pertemuan awal bahwa data struktur terbagi m
 
 ![](https://miro.medium.com/v2/resize:fit:1015/0*PZLEPHbPoQVWpEXi)
 
-Dalam tree data atau element disebut dengan node dengan node paling atas/awal disebut dengan root yaitu node asal dari semua node di bawahnya. Kemudian jika sebuah node memiliki cabang (edge) yang berujung pada node lain maka node lain/turunannya tersebut disebut dengan children dan node asal cabang atau yang memiliki edge disebut dengan parent. Namun jika sebuah node tidak memiliki cabang lagi maka node tersebut disebut dengan leaf node. Selain istilah tadi juga terdapat 2 istilah lagi yaitu `ancestor` dan `descendant`
-
-Dapat dilihat juga terdapat level level pada setiap baris node. Level - level tersebut yang disebut dengan hirarki pada struktur data tree.
-
-Berikut ini adalah daftar beberapa terminologi yang terkait dengan struktur data tree:
-
-1. Root: Node teratas dalam struktur tree yang tidak memiliki parent atau induk node.
-
-2. Parent: Node yang memiliki satu atau lebih anak atau turunan.
-
-3. Child: Node yang merupakan turunan atau anak dari parent node.
-
-4. Sibling: Node yang berada pada level yang sama dalam struktur tree, dan memiliki parent node yang sama.
-
-5. Leaf: Node yang tidak memiliki anak atau turunan.
-
-6. Depth: Jarak dari root node ke suatu node dalam tree, dihitung dengan jumlah edge yang dilalui.
-
-7. Height: Jarak terpanjang dari suatu node ke leaf node di bawahnya, dihitung dengan jumlah edge yang dilalui.
-
-8. Level: Jumlah edge yang dilalui dari root node ke suatu node, dihitung mulai dari 0 (untuk root node).
-
-9. Ancestor: Node yang berada pada jalur dari root node ke suatu node, termasuk parent node dari node tersebut.
-
-10. Descendant: Node yang berada pada jalur dari suatu node ke leaf node di bawahnya, termasuk child node dari node tersebut.
-
-11. Subtree: Tree yang terbentuk dari suatu node dan semua descendant node-nya.
-
-12. Binary tree: Tree yang setiap node-nya memiliki paling banyak dua anak atau turunan.
-
-13. Balanced tree: Tree yang setiap cabang atau branch-nya memiliki ketinggian yang seimbang, sehingga pencarian, penambahan, dan penghapusan data dapat dilakukan dengan efisien.
-
-14. Complete binary tree: Binary tree yang seluruh leaf node-nya terdapat pada level yang sama, dan seluruh parent node-nya memiliki dua anak atau turunan (kecuali mungkin pada level terakhir).
-
-15. Binary search tree: Binary tree yang setiap node-nya memenuhi sifat bahwa nilai pada anak kiri lebih kecil daripada nilainya, dan nilai pada anak kanan lebih besar daripada nilainya.
-
-Itu adalah beberapa terminologi umum dalam struktur data tree, tentunya masih banyak lagi istilah-istilah lain yang terkait dengan struktur data tree.
+Dari gambar di atas didapatkan beberapa terminologi dari data structure tree yaitu antara lain:
+1. Root : Node teratas dalam struktur tree yang tidak memiliki parent atau induk node.
+2. Child : Node yang merupakan turunan atau anak dari parent node.
+3. Parent: Node yang memiliki satu atau lebih anak atau turunan.
+4. Edge : Cabang atau penghubung antar node.
+5. Sibling: Node yang berada pada level yang sama dalam struktur tree, dan memiliki parent node yang sama.
+6. Leaf: Node yang tidak memiliki anak atau turunan.
+7. Ancestor: Node yang berada pada jalur dari root node ke suatu node, termasuk parent node dari node tersebut.
+8. Descendant: Node yang berada pada jalur dari suatu node ke leaf node di bawahnya, termasuk child node dari node tersebut.
+9. Subtree: Tree yang terbentuk dari suatu node dan semua descendant node-nya.
+10. Depth: Jarak dari root node ke suatu node dalam tree, dihitung dengan jumlah edge yang dilalui.
+11. Height: Jarak terpanjang dari suatu node ke leaf node di bawahnya, dihitung dengan jumlah edge yang dilalui.
+12. Level: Jumlah edge yang dilalui dari root node ke suatu node, dihitung mulai dari 0 (untuk root node).
+13. Subtree: Tree yang terbentuk dari suatu node dan semua descendant node-nya.
 
 ## 1.2 Kenapa Tree?
+Dalam linear data structure data atau element disusun secara sequential atau baris. Dalam bentuk ini time complexity untuk melakukan suatu operasi akan berkembang sejalan dengan berkembangnya jumlah atau ukuran data sedangkan pada non-linear data structure terutama tree pengaksesan element lebih efisien dan lebih cepat. Untuk lebih jelasnya perhatikan contoh berikut:
+
 
 # 2. Membuat Tree
 Pada pertemuan kali ini kita akan mengimplementasikan tree menggunakan pendekatan class. Namun, jika kalian sudah melihat kode program di bawah dan merasa kebingungan maka perhatikan penjelasan singkat berikut ini. Kode program rumit di bawah sebenarnya mengusung konsep nested list atau list di dalam list. Jika kita sederhanakan kode program di bawah maka akan menjadi seperti berikut:
