@@ -179,6 +179,7 @@ class CreateNode:
                 self.children_right.InOrder()
 ```
 ## 3.2 In-Order Traversal
+`Left` -> `Root` -> `Right`
 ```Python
 class CreateNode:
     def __init__(self, data):
@@ -195,6 +196,7 @@ def PreOrder(self):
                 self.children_right.PreOrder()
 ```
 ## 3.3 Post-Order Traversal
+`Left` -> `Right` -> `Root`
 ```Python
 class CreateNode:
     def __init__(self, data):
