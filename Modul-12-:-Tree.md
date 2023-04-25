@@ -131,7 +131,82 @@ Untuk
 Dengan menggunakan binary tree kita dapat melakukan pengaksesan terhadap setiap nodenya atau mengunjungi semua node pada tree. Untuk melakukan hal tersebut terutama pada binary tree kita dapat melakukan traversal tree menggunakan 3 algoritma yaitu `Pre-Order Traversal`, `In-Order Traversal`, dan `Post-Order Traversal`.
 
 # 3. Tree Traversal 
-## 3.1 Pre-Order Traversal
+Mari kita lakukan 3 macam tree traversal tadi menggunakan binary tree berikut:
 
+![](https://media.geeksforgeeks.org/wp-content/cdn-uploads/Preorder-from-Inorder-and-Postorder-traversals.jpg)
+
+Berikut kode program untuk membuat binary tree di atas:
+```Python
+
+Root = CreateNode(25)
+
+# Level 1
+Root.children_left = CreateNode(15)
+Root.children_right = CreateNode(50)
+
+# Level 2 (KIRI)
+Root.children_left.children_left = CreateNode(10)
+Root.children_left.children_right = CreateNode(22)
+# Level 2 (KANAN)
+Root.children_right.children_left = CreateNode(35)
+Root.children_right.children_right = CreateNode(70)
+
+# Level 3 (KIRI)
+Root.children_left.children_left.children_left = CreateNode(4)
+Root.children_left.children_left.children_right = CreateNode(12)
+Root.children_left.children_right.children_left = CreateNode(18)
+Root.children_left.children_right.children_right = CreateNode(24)
+# Level 3 (KANAN)
+Root.children_right.children_left.children_left = CreateNode(31)
+Root.children_right.children_left.children_right = CreateNode(44)
+Root.children_right.children_right.children_left = CreateNode(66)
+Root.children_right.children_right.children_right = CreateNode(90)
+```
+## 3.1 Pre-Order Traversal
+```Python
+class CreateNode:
+    def __init__(self, data):
+        self.data = data
+        self.children_left = None
+        self.children_right = None
+
+    def InOrder(self):
+        if self:
+            if self.children_left:
+                self.children_left.InOrder()
+            print(self.data, end=' ')
+            if self.children_right:
+                self.children_right.InOrder()
+```
 ## 3.2 In-Order Traversal
+```Python
+class CreateNode:
+    def __init__(self, data):
+        self.data = data
+        self.children_left = None
+        self.children_right = None
+
+def PreOrder(self):
+        if self:
+            print(self.data, end=' ')
+            if self.children_left:
+                self.children_left.PreOrder()
+            if self.children_right:
+                self.children_right.PreOrder()
+```
 ## 3.3 Post-Order Traversal
+```Python
+class CreateNode:
+    def __init__(self, data):
+        self.data = data
+        self.children_left = None
+        self.children_right = None
+
+def PostOrder(self):
+        if self:
+            if self.children_left:
+                self.children_left.PostOrder()
+            if self.children_right:
+                self.children_right.PostOrder()
+            print(self.data, end=' ')
+```
