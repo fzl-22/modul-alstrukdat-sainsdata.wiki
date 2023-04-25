@@ -1,4 +1,9 @@
 # 1. Definisi Tree
+Seperti yang pernah dijelaskan pada pertemuan awal bahwa data struktur terbagi menjadi 2 yaitu linear dan non-linear data structure. Selain disebut non-linear data structure, data structure tersebut juga sering disebut dengan hierarki data structure. Hal tersebut dikarenakan dalam penyusunannya, data di dalam struktur data ini seakan memiliki tingkatan/hirarki yang saling berelasi satu sama lain. Selain memiliki tingkatan penyusunan struktur data tree jika divisualisasikan mirip dengan pohon yang dibalik. Agar lebih jelas perhatikan visualisasi berikut:
+
+![](https://miro.medium.com/v2/resize:fit:1015/0*PZLEPHbPoQVWpEXi)
+
+Dalam tree data atau element disebut dengan node dengan node paling atas/awal disebut dengan root yaitu node asal dari semua node di bawahnya. Kemudian jika sebuah node memiliki cabang yang berujung pada node lain maka node lain tersebut disebut dengan children dan node asal cabang disebut dengan parent. Namun jika sebuah node tidak memiliki cabang lagi maka node tersebut disebut dengan leaf node.
 
 # 2. Membuat Tree
 ```Python
