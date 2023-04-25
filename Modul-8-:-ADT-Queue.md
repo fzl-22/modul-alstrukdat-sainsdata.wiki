@@ -109,3 +109,70 @@ c
 None
 True
 ```
+
+## 2.1 Implementasi Queue dengan Class
+Adapun kita dapat menerapkan implementasi class untuk membuat queue. Dengan menggunakan class maka sifat dari queue akan terasa, karena kita tidak dapat melakukan pengaksesan data berdasarkan indeksnya seperti list sehingga sifat dari FIFO pada setiap operasinya lebih terasa.
+```Python
+class Queue():
+    def __init__(self):
+        self.data = None
+        self.next = None
+
+    def Enqueue(self, data):
+        new_node = Queue()
+        new_node.data = data
+        new_node.next = None
+        if (self.data == None):
+            self.data = new_node.data
+            self.next = None
+        else:
+            current_node = self
+            while (current_node.next != None):
+                current_node = current_node.next
+            current_node.next = new_node
+
+    def Dequeue(self):
+        if (self == None):
+            pass
+        else:
+            data_keluar = self.data
+            self.data = self.next.data
+            self.next = self.next.next
+            return data_keluar
+
+    def Tampil(self):
+        start = self
+        while (start.next != None):
+            print(start.data, end=' ')
+            start = start.next
+        print(start.data)
+
+    def Peek(self):
+        return self.data
+
+    def IsEmpty(self):
+        return self.next == None
+
+
+new_queue = Queue()
+print("Is Empty?", new_queue.IsEmpty())
+new_queue.Enqueue(1)
+new_queue.Enqueue(2)
+new_queue.Enqueue(3)
+new_queue.Tampil()
+print("Dequeue :", new_queue.Dequeue())
+new_queue.Enqueue(4)
+new_queue.Enqueue(10)
+new_queue.Tampil()
+print("Peek :", new_queue.Peek())
+print("Is Empty?", new_queue.IsEmpty())
+```
+Output:
+```
+Is Empty? True
+1 2 3
+Dequeue : 1
+2 3 4 10
+Peek : 2
+Is Empty? False
+```
