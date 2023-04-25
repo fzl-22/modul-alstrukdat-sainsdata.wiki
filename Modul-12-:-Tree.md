@@ -84,3 +84,18 @@ def build_node():
 tree = build_node()
 tree.print_tree()
 ```
+Output:
+```
+Elektronik
+ |_Laptop
+  |__Windows
+  |__Linux
+  |__Mac
+ |_Smartphone
+  |__Samsung
+  |__Xiaomi
+  |__Realme
+ |_TV
+  |__LG
+  |__Thosiba
+```
