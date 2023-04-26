@@ -137,6 +137,11 @@ Mari kita lakukan 3 macam tree traversal tadi menggunakan binary tree berikut:
 
 Berikut kode program untuk membuat binary tree di atas:
 ```Python
+class CreateNode:
+    def __init__(self, data):
+        self.data = data
+        self.children_left = None
+        self.children_right = None
 
 Root = CreateNode(25)
 
@@ -163,23 +168,10 @@ Root.children_right.children_right.children_left = CreateNode(66)
 Root.children_right.children_right.children_right = CreateNode(90)
 ```
 ## 3.1 Pre-Order Traversal
-```Python
-class CreateNode:
-    def __init__(self, data):
-        self.data = data
-        self.children_left = None
-        self.children_right = None
+Ketika melakukan `pre-order traversal` maka traversal akan dilakukan dengan mengoutputkan nilai node yang dikunjungi terlebih dahulu kemudian mengunjungi tiap-tiap node tree dan sub tree dari ruas sebelah kiri. Karena node pertama yang dikunjungi adalah `root` maka output pertama adalah nilai dari `root` sehingga disebut dengan `Pre-Order Traversal`.
 
-    def InOrder(self):
-        if self:
-            if self.children_left:
-                self.children_left.InOrder()
-            print(self.data, end=' ')
-            if self.children_right:
-                self.children_right.InOrder()
-```
-## 3.2 In-Order Traversal
-`Left` -> `Root` -> `Right`
+`Root` -> `Left` -> `Right`
+
 ```Python
 class CreateNode:
     def __init__(self, data):
@@ -195,7 +187,28 @@ def PreOrder(self):
             if self.children_right:
                 self.children_right.PreOrder()
 ```
+## 3.2 In-Order Traversal
+Ketika melakukan `In-Order Traversal` maka akan dilakukan traversal dengan mengunjungi node hingga ditemukan node leaf kemudian dioutputkan nilainya. Traversal dilakukan dengan mengunjungi ruas kiri terlebih dahulu dari tree dan subtree yang kemudian setelah ruas kiri selesai maka akan dilanjutkan ke ruas kanan. Namun untuk berpindah ke ruas kanan, maka akan melewati root terlebih dahulu dan mengoutputkan nilainya, karena itu lah traversal ini disebut `In-Order Traversal`
+
+`Left` -> `Root` -> `Right`
+```Python
+class CreateNode:
+    def __init__(self, data):
+        self.data = data
+        self.children_left = None
+        self.children_right = None
+
+    def InOrder(self):
+        if self:
+            if self.children_left:
+                self.children_left.InOrder()
+            print(self.data, end=' ')
+            if self.children_right:
+                self.children_right.InOrder()
+```
 ## 3.3 Post-Order Traversal
+Pada `Post-Order Traversal` traversal dilakukan dengan mengunjungi node pada ruas kiri terlebih dahulu hingga ditemukan ujung / node leafnya kemudian dioutputkan nilainya, setelah itu akan melanjutkan traversal ke ruas kanan hingga ditemukan node leafnya kemudian dioutputkan nilainya. Perbedaannya dengan In-Order adalah jika in order sebelum mengunjungi ruas kanan maka akan dioutputkan nilai penghubung antara ruas kiri dan kanan, tetapi pada Post-Order akan dikunjungi dulu ruas kanannya kemudian nilai penghubung antar ruas akan diouputkan.
+
 `Left` -> `Right` -> `Root`
 ```Python
 class CreateNode:
