@@ -6,12 +6,6 @@ Array merupakan sebuah struktur data yang digunakan untuk menyimpan kumpulan dat
 import numpy as np # import modul numpy dengan alias sebagai np
 `````
 
-Apabila modul NumPy tidak ada, install terlebih dahulu di Anaconda Prompt atau terminal dengan mengetikkan:
-
-`````Python
-conda install numpy
-`````
-
 Walaupun serupa, tentu saja terdapat perbedaan antara Array dan List, yaitu
 
 1. `array` bersifat *homogen* (hanya dapat menyimpan elemen-elemen dengan tipe data yang sama). Sedangkan, `list` bersifat *heterogen* (dapat menyimpan elemen-elemen dengan tipe data yang berbeda).
@@ -19,21 +13,20 @@ Walaupun serupa, tentu saja terdapat perbedaan antara Array dan List, yaitu
 3. `array` jauh lebih cepat dan hemat memory daripada `list`. Hal ini dikarenakan modul `numpy` dibangun di atas bahasa C yangmana jauh lebih cepat daripada Python (nanti kita akan buktikan). Alasan lainnya adalah karena elemen-elemen `array` tersimpan dalam memory yang terletak bersebelahan dan bertipe data sama, sehingga lebih cepat dan mudah diakses.
 4. `array` memiliki banyak sekali method/fungsi untuk komputasi numerik. Sedangkan, `list` tidak punya. Sebagai informasi, NumPy memiliki kepanjangan 'Numerical Python', yangmana memang secara khusus digunakan untuk memfasilitasi komputasi-komputasi numerik.
 
-Array multidimensi adalah struktur data yang terdiri dari dua atau lebih dimensi, yang dapat digunakan untuk menyimpan sekelompok nilai terkait. Array multidimensi sangat berguna dalam pemrograman, terutama dalam konteks matematika atau ilmu komputer. Misalnya, array dua dimensi dapat digunakan untuk merepresentasikan matriks atau tabel, sedangkan array tiga dimensi dapat digunakan untuk merepresentasikan kubus atau volume.
+Array multidimensi adalah struktur data yang terdiri dari dua atau lebih dimensi, yang dapat digunakan untuk menyimpan sekelompok nilai terkait.
 
 ## 1.1 Deklarasi Array
 
-Karena bersifat statis dan homogen, maka ukuran dan tipe data dari sebuah `array` harus ditentukan sejak awal dan tidak bisa diubah-ubah lagi. Berikut adalah beberapa cara yang umum untuk mendeklarasikan sebauh `array`.
 
 ### 1.1.1 numpy.array
 
-Deklarasi menggunakan `numpy.array` sering digunakan untuk mendeklarasikan array dan sekaligus menginisialisasi nilainya secara manual. 
+Digunakan untuk mendeklarasikan array dan sekaligus menginisialisasi nilainya secara manual. 
 
 `````Python
 arr = np.array(<iterable>, <datatype>)
 `````
 
-Parameter pertama, yaitu `iterable` artinya adalah data apapun yang bisa diiterasikan, contohnya `list` dan `tuple` yang akan menjadi data-data yang disimpan di dalam `array`. Sedangkan, parameter keduanya adalah tipe data dari semua elemen yang disimpan tersebut. Apabila tipe data tidak disebutkan, maka secara default akan menjadi `int`.
+Sebagai contoh,
 
 `````Python
 arrFloat = np.array([1, 4, 3, 20, 11], float) # array dengan tipe data integer
@@ -85,8 +78,6 @@ Array 3 Dimensi
 
 ### 1.1.2 numpy.arange dan numpy.linspace
 
-Terkadang, ternyata kita membutuhkan ingin menginisiasi nilai array yang memiliki 'pola' dan otomatis dijalankan. Di sinilah `np.arange` dan `np.linspace` beraksi.
-
 **> np.arange**
 Method `np.arange` digunakan untuk mendeklarasikan dan menginisialisasi nilai array dengan nilai yang memiliki jarak yang sama dalam interval tertentu. Berikut adalah format penulisannya:
 
@@ -110,28 +101,25 @@ print(arrArange2)
 `````
 
 **> np.linspace**
-Method ini mirip dengan `np.arange`, namun perbedaannya ada di parameter step-nya. Apabila step pada `np.arange` dideklarasikan secara manual, maka step pada `np.linspace` dibuat secara otomatis berdasarkan 'banyak data yang diinginkan' dari start hingga stop. Semakin banyak data yang diinginkan, maka semakin kecil pula stepnya dan sebaliknya. Perhatikan format berikut:
-
+Digunakan untuk membuat array yang berisi deret bilangan dengan nilai yang sama-sama terdistribusi dalam rentang tertentu.
 `````Python
 arrLins = np.linspace(<start>, <stop>, <num>, <retstep>, <dtype>)
 
-# start wajib dituliskan
-# stop wajib dituliskan
 # num memiliki nilai default 50
-# retstep memiliki nilai default False
-# dtype memiliki nilai default float
 `````
 
-Seringkali parameter yang digunakan hanyalah 3 parameter pertama (start, stop, dan num). Sebagai contoh, `np.linspace(0, 5, 5)` akan menginisialisasikan sebanyak 5 data yang berjarak sama dari 0 hingga 5 (yaitu 0.0, 1.25, 2.5, 3.75, 5.0). Parameter retstep (apabila True) akan me-return-kan tidak hanya array-nya, namun juga step dari nilai-nilai dalam array tersebut, yaitu 0.0, 1.25, 2.5, 3.75, 5.0 dan 1.25 sebagai step-nya. Contoh outputnya adalah sebagai berikut:
-
+Sebagai contoh,
 `````Python
-arrLins2 = np.linspace(2, 3, 5)
-arrLins3 = np.linspace(2, 3, 5, dtype=int)
-arrLins4 = np.linspace(2, 3, 5, retstep=True)
+import numpy as np
 
-print(arrLins2) # Output: [2.   2.25 2.5  2.75 3.  ]
-print(arrLins3) # Output: [2 2 2 2 3]
-print(arrLins4) # Output: (array([2.  , 2.25, 2.5 , 2.75, 3.  ]), 0.25)
+# Membuat array 1D dengan linspace
+my_array = np.linspace(1, 9, 9)
+
+# Mengubah array 1D menjadi array 3x3
+my_2d_array = my_array.reshape(3, 3)
+
+# Menampilkan array multidimensi
+print(my_2d_array)
 `````
 
 ### 1.1.3 numpy.zeros dan numpy.ones
@@ -145,38 +133,17 @@ arrZero = np.zeros(<shape>, <dtype>)
 # dtype memiliki nilai default float
 `````
 
-Parameter `shape` mewakili ukuran array yang dibuat, misalnya `np.zeros(9)` akan membuat array `zeros` berukuran 9. Sedangkan, `np.zeros((3, 4))` akan membuat array multidimensi dengan ukuran 3 $\times$ 4, dan seterusnya (array multidimensi akan dibahas pada pertemuan selanjutnya). Berikut adalah contohnya:
-
+Sebagai contohnya,
 `````Python
 arrZero1 = np.zeros(5)
 arrZero2 = np.zeros(5, dtype=int)
 arrZero3 = np.zeros((3, 4))
 arrZero4 = np.zeros((3, 4, 5), dtype=int)
 
-print(arrZero1) # Output: [0. 0. 0. 0. 0.]
-print(arrZero2) # Output: [0 0 0 0 0]
+print(arrZero1) 
+print(arrZero2) 
 print(arrZero3)
-# Output:
-# [[0. 0. 0. 0.]
-#  [0. 0. 0. 0.]
-#  [0. 0. 0. 0.]]
-
 print(arrZero4)
-# Output:
-# [[[0 0 0 0 0]
-#   [0 0 0 0 0]
-#   [0 0 0 0 0]
-#   [0 0 0 0 0]]
-# 
-#  [[0 0 0 0 0]
-#   [0 0 0 0 0]
-#   [0 0 0 0 0]
-#   [0 0 0 0 0]]
-#
-#  [[0 0 0 0 0]
-#   [0 0 0 0 0]
-#   [0 0 0 0 0]
-#   [0 0 0 0 0]]]
 `````
 
 Method `np.ones` juga digunakan dengan cara yang sama, hanya berbeda nama method dan nilai yang diinisialisasikan ke dalam array (yaitu 1).
@@ -207,12 +174,6 @@ for i in range(len(arrEmpty2)):
 	for j in range(len(arrEmpty2[i])):
 		arrEmpty2[i][j] = float(input())
 `````
-
-Hal yang menarik adalah bahwa walaupun namanya `np.empty`, tetapi arraynya tidaklah kosong, seperti pada output di laptop saya (output di laptop kalian kemungkinan besar berbeda).
-
-[[https://github.com/fzl-22/ALPRO-SainsData-ITTelkomSurabaya/blob/master/images/np.empty.png]]
-
-Maksud dari `empty` bukanlah array yang benar-benar kosong tanpa nilai, karena isinya akan otomatis terisi dengan data sampah di memory.  `empty` yang dimaksud adalah 'kosong' dari nilai hasil inisialisasi dari user. Cara deklarasi menggunakan `np.empty` adalah 'good practice' karena lebih cepat dari `np.zeros` dan `np.ones`. 
 
 ## 1.2 Method dan Fungsi pada NumPy
 
