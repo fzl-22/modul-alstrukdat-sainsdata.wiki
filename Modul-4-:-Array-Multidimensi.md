@@ -1,12 +1,10 @@
 # 1. Array
 
-Array merupakan sebuah struktur data yang digunakan untuk menyimpan kumpulan data dengan tipe yang sama, yang disusun secara berurutan dalam satu variabel tunggal.
+Array merupakan struktur data yang berguna untuk menyimpan sekumpulan data dengan tipe yang sama dalam satu variabel tunggal. Array dapat disusun secara berurutan, sehingga memungkinkan akses ke elemen-elemennya dilakukan dengan cepat dan mudah. Selain itu, terdapat pula array multidimensi yang terdiri dari dua atau lebih dimensi. Array multidimensi ini memungkinkan kita untuk menyimpan sekelompok nilai terkait dalam bentuk matriks
 
 `````Python
 import numpy as np # import modul numpy dengan alias sebagai np
 `````
-
-Array multidimensi adalah struktur data yang terdiri dari dua atau lebih dimensi, yang dapat digunakan untuk menyimpan sekelompok nilai terkait.
 
 ## 1.1 Deklarasi Array
 
