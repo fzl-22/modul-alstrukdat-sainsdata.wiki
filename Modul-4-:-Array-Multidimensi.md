@@ -6,13 +6,6 @@ Array merupakan sebuah struktur data yang digunakan untuk menyimpan kumpulan dat
 import numpy as np # import modul numpy dengan alias sebagai np
 `````
 
-Walaupun serupa, tentu saja terdapat perbedaan antara Array dan List, yaitu
-
-1. `array` bersifat *homogen* (hanya dapat menyimpan elemen-elemen dengan tipe data yang sama). Sedangkan, `list` bersifat *heterogen* (dapat menyimpan elemen-elemen dengan tipe data yang berbeda).
-2. Banyak elemen dalam array bersifat *statis* (tetap). Sedangkan, banyak elemen dalam  `list` bersifat dinamis (dapat diubah-ubah).
-3. `array` jauh lebih cepat dan hemat memory daripada `list`. Hal ini dikarenakan modul `numpy` dibangun di atas bahasa C yangmana jauh lebih cepat daripada Python (nanti kita akan buktikan). Alasan lainnya adalah karena elemen-elemen `array` tersimpan dalam memory yang terletak bersebelahan dan bertipe data sama, sehingga lebih cepat dan mudah diakses.
-4. `array` memiliki banyak sekali method/fungsi untuk komputasi numerik. Sedangkan, `list` tidak punya. Sebagai informasi, NumPy memiliki kepanjangan 'Numerical Python', yangmana memang secara khusus digunakan untuk memfasilitasi komputasi-komputasi numerik.
-
 Array multidimensi adalah struktur data yang terdiri dari dua atau lebih dimensi, yang dapat digunakan untuk menyimpan sekelompok nilai terkait.
 
 ## 1.1 Deklarasi Array
