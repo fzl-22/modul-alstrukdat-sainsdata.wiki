@@ -67,7 +67,7 @@ Array 3 Dimensi
 ```
 
 
-### 1.1.2 numpy.arange dan numpy.linspace
+### 1.1.2 numpy.arange
 
 **> np.arange**
 Method `np.arange` digunakan untuk mendeklarasikan dan menginisialisasi nilai array dengan nilai yang memiliki jarak yang sama dalam interval tertentu. Berikut adalah format penulisannya:
@@ -90,6 +90,7 @@ arrArange2 = np.arange(1, 10, 2, float)
 print(arrArange1)
 print(arrArange2)
 `````
+### 1.1.3 numpy.linspace
 
 **> np.linspace**
 Digunakan untuk membuat array yang berisi deret bilangan dengan nilai yang sama-sama terdistribusi dalam rentang tertentu.
@@ -113,7 +114,7 @@ my_2d_array = my_array.reshape(3, 3)
 print(my_2d_array)
 `````
 
-### 1.1.3 numpy.zeros dan numpy.ones
+### 1.1.4 numpy.zeros dan numpy.ones
 
 Method `np.zeros` akan menginisialisasikan nilai 0 pada kesuluruhan elemen array dengan ukuran tertentu, sedangkan `np.ones` akan menginisialisasikan nilai 1 dengan cara yang sama. Berikut adalah format syntaxnya:
 
@@ -139,7 +140,7 @@ print(arrZero4)
 
 Method `np.ones` juga digunakan dengan cara yang sama, hanya berbeda nama method dan nilai yang diinisialisasikan ke dalam array (yaitu 1).
 
-### 1.1.4 numpy.empty
+### 1.1.5 numpy.empty
 
 Kedua method di atas tidaklah kosong mengingat setiap elemen dalam array memiliki nilai 0 atau 1. Apabila kita ingin mendeklarasikan array yang 'kosong' (walaupun tidaklah kosong secara literal), maka gunakan `np.empty` yangmana memiliki format berikut:
 
