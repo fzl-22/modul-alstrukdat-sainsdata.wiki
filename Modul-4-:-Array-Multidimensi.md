@@ -229,8 +229,7 @@ for i in range(len(array)):
         print(array[i][j])
 
 ``````
-<!--
+
 # Post Test Praktikum
 [[https://github.com/fzl-22/Algoritma-dan-Struktur-Data_Sains-Data/blob/master/assets/Post%20Test%20Praktikum%204.docx-1.png]]
 [[https://github.com/fzl-22/Algoritma-dan-Struktur-Data_Sains-Data/blob/master/assets/Post%20Test%20Praktikum%204.docx-2.png]]
--->
