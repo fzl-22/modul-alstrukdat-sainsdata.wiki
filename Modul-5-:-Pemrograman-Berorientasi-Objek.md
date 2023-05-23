@@ -51,6 +51,9 @@ Contoh:
 Prabowo = manusia()
 Jokowi = manusia()
 ```
+
+![RockOneEyebrowRaisedRockStaringGIF](https://github.com/fzl-22/Algoritma-dan-Struktur-Data_Sains-Data/assets/94579033/352156ff-cfc3-4089-952d-43e2715d7eb8)
+
 Pada contoh di atas dapat dilihat bahwa terdapat 2 object dengan nama **Prabowo** dan **Jokowi** dan keduanya memiliki class yang sama yaitu **Manusia**. Dengan begitu object **Prabowo** dan **Jokowi** meskipun merupakan 2 object yang berbeda tetap akan memiliki ciri - ciri dan kemampuan yang sama.
 
 ## Atribute
@@ -109,8 +112,50 @@ Jokowi = manusia("Joko Widodo",64,"Lelaki")
 ```
 Lebih singkat bukan?
 
-![MuaKissGIF](https://github.com/fzl-22/Algoritma-dan-Struktur-Data_Sains-Data/assets/94579033/66c9807b-923b-4a7d-9bb9-c18f92420a78)
+![WowOmgMemeGIF](https://github.com/fzl-22/Algoritma-dan-Struktur-Data_Sains-Data/assets/94579033/50efc40d-a05c-4e1f-8cb7-86b0f9a8bbfc)
 
 ## Method
-`Method`adalah kemampuan yang dimiliki atau suatu yang dapat dilakukan oleh suatu class. Kemampuan tersebut digunakan untuk melakukan pengaksesan dan manipulasi terhadap nilai atribute. Kemampuan ini dilakukan melalui berupa fungsi yang dideklarasikan di dalam class. Karena merupakan sauatu fungsi maka method dapat mengembalikan suatu nilai melalui return valuenya. Untuk mendeklarasikan suatu method maka cukup deklarasikan suatu fungsi biasa di dalam classnya.
+`Method`adalah kemampuan yang dimiliki atau suatu yang dapat dilakukan oleh suatu class. Kemampuan tersebut digunakan untuk melakukan pengaksesan dan manipulasi terhadap nilai atribute. Kemampuan ini dilakukan melalui berupa fungsi yang dideklarasikan di dalam class. Karena merupakan sauatu fungsi maka method dapat mengembalikan suatu nilai melalui return valuenya. Untuk mendeklarasikan suatu method maka cukup deklarasikan suatu fungsi biasa di dalam classnya. Adapun untuk mendeklarasikannya dapat dilihat pada contoh berikut:
+```Python
+def NamaMethod(self):
+    // statment
+```
+Ketika mendeklarasikan method pastikan terdapat sebuah parameter yaitu self, hal tersebut karena setiap memanggil method object akan mengirim dirinya sendiri juga sebagai parameter secara otomatis sehingga diperlukan sebuah parameter dengan nama self.
+Contoh Method:
+```Python
+def ShowData(self):
+  print(f"Nama : {self.nama}\nUmur : {self.umur}\nJenis Kelamin : {self.jenis_kelamin}")
+```
+Untuk memanggil dan menggunakan method dapat dengan mudah dengan cara sebagai berikut:
+```Python
+Jokowi.ShowData()
+```
+Output:
+```
+Nama : Jokowi
+Umur : 64
+Jenis Kelamin : Lelaki
+```
+Adapun untuk contoh lengkap codenya adalah sebagai berikut:
+```Python
+class manusia:
+    nama = None
+    umur = None
+    Jenis_Kelamin = None
+    def __init__(self,nama,umur,jenis_kelamin):
+        self.nama = nama
+        self.umur = umur
+        self.jenis_kelamin = jenis_kelamin
+    def ShowData(self):
+        print(f"Nama : {self.nama}\nUmur : {self.umur}\nJenis Kelamin : {self.jenis_kelamin}")
+
+manusia_1 = manusia("Jokowi",64,"Lelaki")
+manusia_1.ShowData()
+```
+SELESAIIII!!!!!!
+
+![SoExcited~GIF](https://github.com/fzl-22/Algoritma-dan-Struktur-Data_Sains-Data/assets/94579033/e2ae50bb-2e0b-4ee0-b76a-feeb784a83f2)
+![StandingOvationGIF](https://github.com/fzl-22/Algoritma-dan-Struktur-Data_Sains-Data/assets/94579033/c705c0b3-6859-40b1-994b-a6b52ff5dd7f)
+
+
 
