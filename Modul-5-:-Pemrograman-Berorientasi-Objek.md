@@ -41,6 +41,8 @@ class manusia:
 ```
 Adapun untuk membuat nama dari class diusahakan menggunakan nama yang mewakili objek tersebut, misal jangan menggunakan nama class pacar untuk objek yang sudah jadi mantan😭lololoh ga bahaya ta?
 
+![Sad Man Crying Out Loud Meme](https://github.com/fzl-22/Algoritma-dan-Struktur-Data_Sains-Data/assets/94579033/69aec7b4-c8a3-4c6b-b6fc-5bd8b04f526a)
+
 ## Object
 `Object` merupakan produk dari class atau entitas yang dibentuk dengan membawa ciri dan kemampuan dari class. Object dapat dideklarasikan berulangkali dengan setiap object yang dideklarasikan tersebut membawa sifat dan ciri yang sama. Adapun untuk mendeklarasikan object dapat dilihat pada contoh berikut:
 ```Python
