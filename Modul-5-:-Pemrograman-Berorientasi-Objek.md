@@ -63,7 +63,9 @@ class Nama_Kelas:
 Contoh:
 ```Python
 class manusia:
-    nama,umur,gender = null
+    nama = None
+    umur = None
+    jenis_kelamin = None
 ```
 Pada contoh di atas pada class manusia memiliki 3 buah atribute yaitu nama, umur, dan jenis_kelamin. Artinya setiap object yang dideklarasikan menggunakan class manusia akan membawa atau mempunyai 3 buah atribute tersebut. Hal tersebut dapat dibuktikan dengan gambar berikut:
 
@@ -93,14 +95,20 @@ L
 Selain memberikan nilai atribute satu persatu kita dapat memberikan nilai secara sekaligus menggunakan constructor method sepeti di bawah ini:
 ```Python
 class manusia:
-    nama,umur,jenis_kelamin = null
-    def __init__(nama,umur,jenis_kelamin):
+    nama = None
+    umur = None
+    jenis_kelamin = None
+    def __init__(self,nama,umur,jenis_kelamin):
         self.nama = nama
         self.umur = umur
         self.jenis_kelamin = jenis_kelamin
 ```
 Dengan constructor kita dapat mempersingkat pendeklarasian dengan sebagai berikut:
 ```Python
-
+Jokowi = manusia("Joko Widodo",64,"Lelaki")
 ```
+Lebih singkat bukan?
+
+![MuaKissGIF](https://github.com/fzl-22/Algoritma-dan-Struktur-Data_Sains-Data/assets/94579033/66c9807b-923b-4a7d-9bb9-c18f92420a78)
+
 
