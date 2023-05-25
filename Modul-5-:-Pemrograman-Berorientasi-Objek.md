@@ -166,5 +166,7 @@ SELESAIIII!!!!!!
 ![SoExcited~GIF](https://github.com/fzl-22/Algoritma-dan-Struktur-Data_Sains-Data/assets/94579033/e2ae50bb-2e0b-4ee0-b76a-feeb784a83f2)
 ![StandingOvationGIF](https://github.com/fzl-22/Algoritma-dan-Struktur-Data_Sains-Data/assets/94579033/c705c0b3-6859-40b1-994b-a6b52ff5dd7f)
 
+# Soal Post Test
+[Link Post Test OOP](https://docs.google.com/document/d/139ol-BcWlaTPvCxzE2Roqg27bwy9bd_WK-xV3ugk35A/edit?usp=sharing)
 
 
