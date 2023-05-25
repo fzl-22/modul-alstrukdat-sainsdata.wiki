@@ -46,9 +46,12 @@ Adapun untuk membuat nama dari class diusahakan menggunakan nama yang mewakili o
 
 ## Object
 `Object` merupakan produk dari class atau entitas yang dibentuk dengan membawa ciri dan kemampuan dari class. Object dapat dideklarasikan berulangkali dengan setiap object yang dideklarasikan tersebut membawa sifat dan ciri yang sama. Adapun untuk mendeklarasikan object dapat dilihat pada contoh berikut:
+
 ```Python
 nama_variabel = nama_class()
 ```
+
+
 Contoh:
 ```Python
 Prabowo = manusia()
