@@ -68,7 +68,8 @@ Pada contoh di atas dapat dilihat bahwa terdapat 2 object dengan nama **Prabowo*
 class Nama_Kelas:
     nama_atribute = None
     nama_atribute = None  
-}
+```
+
 Contoh:
 ```Python
 class manusia:
