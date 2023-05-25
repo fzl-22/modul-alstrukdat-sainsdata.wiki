@@ -35,7 +35,8 @@ class <nama_kelas>:
      // struktur class
 ```
 Contoh:
-```
+
+```Python
 class manusia:
      // struktur class manusia
 ```
