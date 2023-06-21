@@ -4,3 +4,4 @@
 * [Modul 3 : Algoritma Searching](https://github.com/fzl-22/Algoritma-dan-Struktur-Data_Sains-Data/wiki/Modul-3-:-Algoritma-Searching)
 * [Modul 4 : Array Multidimensi](https://github.com/fzl-22/Algoritma-dan-Struktur-Data_Sains-Data/wiki/Modul-4-:-Array-Multidimensi)
 * [Modul 5 : Pemrograman Berorientasi Objek](https://github.com/fzl-22/Algoritma-dan-Struktur-Data_Sains-Data/wiki/Modul-5-:-Pemrograman-Berorientasi-Objek)
+* [Modul 6 : Stack](https://github.com/fzl-22/Algoritma-dan-Struktur-Data_Sains-Data/wiki/Modul-7-:-Stack)
