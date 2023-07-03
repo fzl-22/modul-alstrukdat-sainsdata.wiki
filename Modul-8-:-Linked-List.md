@@ -16,11 +16,11 @@ Linked list merupakan salah satu struktur data yang menyimpan data dalam bentuk 
 
 Contoh ilustrasi node:
 
-![](images/node.jpeg)
+![](https://github.com/fzl-22/Algoritma-dan-Struktur-Data_Sains-Data/blob/master/assets/node.jpeg)
 
 Dengan ini, linked list digambarkan sebagai rangkaian node yang terhubung secara terurut. Misalkan, terdapat sebuah linkedlist `A = ["a", "b", "c", "d"]`. Maka linked list tersebut dapat digambarkan seperti gambar di bawah ini:
 
-![](images/linkedlist.png)
+![](https://github.com/fzl-22/Algoritma-dan-Struktur-Data_Sains-Data/blob/master/assets/linkedlist.png)
 
 Walaupun digambarkan secara terurut, sebenarnya data di dalam memory tidaklah terurut, melainkan terpencar-pencar (bisa dilihat dari alamat memory setiap node). Link/reference dari sebuah node tersebutlah yang berperan penting agar node-node dalam linked list tetap terhubung.
 
@@ -40,8 +40,6 @@ class Node:
 ```
 
 ### 2. Representasi Linked List
-
-![](images/linkedlist.png)
 
 Linked list direpresentasikan oleh node `head`. Node `head` ini nantinya yang akan memegang 'kendali' untuk node-node lainnya pada linked list:
 
@@ -86,7 +84,7 @@ def push_back(self, data):
 
 ####  2.3 push_front()
 
-![](images/push_front.png)
+![](https://github.com/fzl-22/Algoritma-dan-Struktur-Data_Sains-Data/blob/master/assets/push_front.png)
 
 Method ini berfungsi untuk menambahkan data baru di bagian paling depan linked list:
 
@@ -109,7 +107,7 @@ def push_front(self, data):
 
 #### 2.4 delete()
 
-![](./images/delete.png)
+![](https://github.com/fzl-22/Algoritma-dan-Struktur-Data_Sains-Data/blob/master/assets/delete.png)
 
 Method ini berfungsi untuk menghapus data yang ingin dihapus dalam sebuah linked list:
 
