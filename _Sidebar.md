@@ -6,3 +6,4 @@
 * [Modul 5 : Pemrograman Berorientasi Objek](https://github.com/fzl-22/Algoritma-dan-Struktur-Data_Sains-Data/wiki/Modul-5-:-Pemrograman-Berorientasi-Objek)
 * [Modul 6 : Stack](https://github.com/fzl-22/Algoritma-dan-Struktur-Data_Sains-Data/wiki/Modul-7-:-Stack)
 * [Modul 7 : Queue](https://github.com/fzl-22/Algoritma-dan-Struktur-Data_Sains-Data/wiki/Modul-8-:-Queue)
+* [Modul 8 : Linked List](https://github.com/fzl-22/Algoritma-dan-Struktur-Data_Sains-Data/wiki/Modul-9-:-Linked-List)
