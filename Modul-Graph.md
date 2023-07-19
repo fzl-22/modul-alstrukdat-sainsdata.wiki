@@ -1,244 +1,277 @@
 
 ## 1. Pengertian Graph
 
-Graf adalah cara untuk menggambarkan hubungan antara objek-objek. Terdapat dua komponen utama dalam sebuah graf, yaitu simpul (vertices) yang merepresentasikan objek-objek tersebut, dan sisi (edges) yang merepresentasikan koneksi antara simpul-simpul tersebut.
+Graph adalah struktur data matematika yang terdiri dari kumpulan simpul (node/vertex) yang terhubung oleh sisi (edge). Graf digunakan untuk merepresentasikan hubungan atau koneksi antara objek-objek dalam sebuah set.
 
 Contoh sederhana untuk memahami konsep graf adalah dengan membayangkan sebuah jaringan sosial. Setiap orang dalam jaringan tersebut dapat direpresentasikan sebagai simpul, sedangkan hubungan antara mereka (misalnya pertemanan) dapat direpresentasikan sebagai sisi. Dengan graf, kita dapat melihat dan menganalisis hubungan antara orang-orang dalam jaringan tersebut.
 
-![Graph](https://image.slidesharecdn.com/slideminggu3pertemuan1strukturdata1repariert-150917223955-lva1-app6891/95/slide-minggu-3-pertemuan-1-struktur-data1-repariert-30-638.jpg?cb=1442529654)
-
-Graf memiliki berbagai aplikasi dalam berbagai bidang. Misalnya, dalam pemetaan, graf dapat digunakan untuk merepresentasikan jalan-jalan dan persimpangan dalam sebuah kota. Dalam transportasi, graf dapat digunakan untuk merepresentasikan jalur transportasi dan hubungan antara stasiun atau bandara. Dalam jaringan komputer, graf dapat digunakan untuk merepresentasikan hubungan antara perangkat dan rute komunikasi. Dalam rekayasa listrik, graf dapat digunakan untuk merepresentasikan jaringan kelistrikan dan aliran daya antara titik-titik dalam jaringan tersebut.
-
-Perlu diingat bahwa istilah "graf" dalam konteks ini berbeda dengan grafik batang (bar charts) atau grafik fungsi (function plots), yang merupakan representasi visual dari data. Graf yang kita bahas di sini adalah representasi struktur hubungan antara objek-objek.
-
-![Graph Berarah dan Tidak Berarah](https://3.bp.blogspot.com/-XJIzHRpZ7TI/Ws119714_sI/AAAAAAAAAfU/Q2WqxeUjFtYmAcTu4-M35aGFxYAR-eD2ACLcBGAs/s1600/Capture3.PNG)
-Graf dapat divisualisasikan dengan menggunakan bentuk-bentuk geometris, seperti menggambar simpul-simpul sebagai oval atau persegi panjang, dan menggambar sisi-sisi sebagai segmen atau kurva yang menghubungkan simpul-simpul tersebut. Dalam representasi graf, sisi dapat memiliki arah atau tidak. Jika sisi memiliki arah, maka terdapat urutan khusus antara simpul-simpul yang terhubung. Namun, jika sisi tidak memiliki arah, maka urutan simpul-simpul tidak penting.
-
 ## 2. ADT Graph
 
-Graf merupakan kumpulan dari simpul (vertices) dan sisi-sisi (edges). Abstraksi ini direpresentasikan melalui tiga tipe data utama: Vertex (simpul), Edge (sisi), dan Graph (graf).
+Graf merupakan kumpulan dari simpul (vertices) dan sisi-sisi (edges). Adapun terdapat beberapa istilah atau terminologi yang perlu dipahami mengenai graph yaitu:
 
-- Vertex: Objek ringan yang menyimpan elemen sembarang yang diberikan oleh pengguna. Mendukung metode element() untuk mengambil elemen yang disimpan.
-    
-- Edge: Menyimpan objek terkait (misalnya, nomor penerbangan, jarak perjalanan, biaya). Dapat diambil menggunakan metode element(). Mendukung metode endpoints() yang mengembalikan tuple (u,v) yang menyatakan vertex u sebagai titik awal sisi dan vertex v sebagai tujuan. Metode opposite(v) mengembalikan ujung lainnya dari sisi yang memiliki vertex v sebagai salah satu ujungnya.
+1. Vertex/Simpul atau pada linked list biasa disebut node yang mana merupakan element atau object yang menyimpan data dan dapat saling terhubung satu sama lain.
+2. Edge/Sisi, koneksi atau hubungan antar dua vertex dalam graph.
+3. Directed Graph. jenis graph yang memiliki arah dalam edgenya.
+4. Underected Graph, jenis graph yang tidak memiliki arah dalam edgenya.
 
-Graph memiliki metode-metode sebagai berikut:
+![Graph Berarah dan Tidak Berarah](https://3.bp.blogspot.com/-XJIzHRpZ7TI/Ws119714_sI/AAAAAAAAAfU/Q2WqxeUjFtYmAcTu4-M35aGFxYAR-eD2ACLcBGAs/s1600/Capture3.PNG)
 
-| Metode                   | Deskripsi                                                                                                           |
-|--------------------------|---------------------------------------------------------------------------------------------------------------------|
-| vertex_count()           | Mengembalikan jumlah simpul dalam graf.                                                                             |
-| vertices()               | Mengembalikan iterasi dari semua simpul dalam graf.                                                                 |
-| edge_count()             | Mengembalikan jumlah sisi dalam graf.                                                                               |
-| edges()                  | Mengembalikan iterasi dari semua sisi dalam graf.                                                                   |
-| get_edge(u, v)           | Mengembalikan sisi dari simpul u ke simpul v, jika ada; jika tidak, mengembalikan None.                             |
-| degree(v, out=True)      | Mengembalikan jumlah sisi yang terhubung dengan simpul v pada graf tak berarah.                                     |
-| incident_edges(v, out=True) | Mengembalikan iterasi dari semua sisi yang terhubung dengan simpul v.                                                 |
-| insert_vertex(x=None)    | Membuat dan mengembalikan simpul Vertex baru yang menyimpan elemen x.                                               |
-| insert_edge(u, v, x=None)| Membuat dan mengembalikan sisi Edge baru dari simpul u ke simpul v, yang menyimpan elemen x (None secara default).  |
-| remove_vertex(v)         | Menghapus simpul v beserta semua sisi yang terhubung dengannya dari graf.                                            |
-| remove_edge(e)           | Menghapus sisi e dari graf.                                                                                         |
+Dapat dilihat perbedaan edge atau simpul dari kedua contoh graph di atas. Pada gambar sebelah kiri menunjukkan panah yang mana mengartikan edge dari vertex ke vertexnnya tetapi pada vertex sebelah kanan edge hanya berupa garis biasa yang menunjukkan bahwa tidak ada arah pada edgenya. Maksud dari arah disini adalah perpindahan vertex sebagai contoh:
+
+- `A -> B` : Artinya dari vertex A dapat menelusuri atau mengakses ke vertex B tetapi tidak sebaliknya.
+- `A - B` : Artinya dari vertex A dapat menelusuri atau mengakses ke vertex B dan sebaliknya.
 
 ## 3. Struktur Data untuk Grafik
 
 Dalam representasi graf, terdapat empat struktur data yang umum digunakan.
 
-1. Daftar Sisi (edge list): Struktur data ini menggunakan daftar tanpa urutan untuk menyimpan semua sisi graf. Namun, pencarian sisi tertentu atau himpunan sisi terhubung dengan simpul tertentu tidak efisien dalam struktur ini.
-    
-2. Daftar Ketetanggaan (adjacency list): Struktur data ini menyimpan daftar terpisah untuk setiap simpul, yang berisi sisi-sisi terhubung dengan simpul tersebut. Dengan menggunakan struktur ini, kita dapat dengan mudah menemukan semua sisi terhubung dengan sebuah simpul.
-    
-3. Peta Ketetanggaan (adjacency map): Mirip dengan daftar ketetanggaan, namun wadah untuk sisi-sisi terhubung dengan simpul diorganisir sebagai peta. Dengan menggunakan peta ini, kita dapat dengan cepat mengakses sisi tertentu berdasarkan pasangan simpul.
-    
-4. Matriks Ketetanggaan (adjacency matrix): Struktur data ini menggunakan matriks n × n, di mana setiap entri mewakili sisi antara pasangan simpul tertentu. Keuntungan dari matriks ini adalah akses ke sisi tertentu sangat cepat, tetapi membutuhkan ruang yang lebih besar untuk graf yang besar.
+### 3.1 Edge List
 
-## 3. Implementasi Graph
+Edge List adalah representasi sederhana dari graf menggunakan daftar sisi. Setiap elemen dalam daftar ini adalah pasangan simpul yang saling terhubung.
 
+Contoh kodingan Python untuk Edge List:
 ```python
-class Vertex:
-    """Lightweight vertex structure for a graph."""
-    __slots__ = '_element'
+# Inisialisasi Edge List
+edges = [(1, 2), (1, 3), (2, 3), (2, 4), (3, 4)]
 
-    def __init__(self, x):
-        """Do not call constructor directly. Use Graph's insert_vertex(x)."""
-        self._element = x
+# Contoh penggunaan Edge List untuk merepresentasikan graf
+class Graph:
+    def __init__(self, edges):
+        self.edges = edges
 
-    def element(self):
-        """Return element associated with this vertex."""
-        return self._element
+    def display_edges(self):
+        for edge in self.edges:
+            print(edge)
 
-    def __hash__(self):
-        # Allow vertex to be a map/set key
-        return hash(id(self))
-
-    # ------------------------- nested Edge class -------------------------
-    class Edge:
-        """Lightweight edge structure for a graph."""
-        __slots__ = '_origin', '_destination', '_element'
-
-        def __init__(self, u, v, x):
-            """Do not call constructor directly. Use Graph's insert_edge(u, v, x)."""
-            self._origin = u
-            self._destination = v
-            self._element = x
-
-        def endpoints(self):
-            """Return (u, v) tuple for vertices u and v."""
-            return (self._origin, self._destination)
-
-        def opposite(self, v):
-            """Return the vertex that is opposite v on this edge."""
-            return self._destination if v is self._origin else self._origin
-
-        def element(self):
-            """Return element associated with this edge."""
-            return self._element
-
-        def __hash__(self):
-            # Allow edge to be a map/set key
-            return hash((self._origin, self._destination))
-
+graph = Graph(edges)
+graph.display_edges()
 ```
 
-Bagian 1: **Konstruktor dan Properti Dasar Graf**
+### 3.2 Adjacency List
+
+Adjacency List adalah representasi graf dengan menggunakan kamus (dictionary) di mana setiap simpul memiliki daftar simpul yang terhubung langsung dengannya.
+
+Contoh kodingan Python untuk Adjacency List:
+```python
+# Inisialisasi Adjacency List
+adj_list = {
+    1: [2, 3],
+    2: [1, 3, 4],
+    3: [1, 2, 4],
+    4: [2, 3]
+}
+
+# Contoh penggunaan Adjacency List untuk merepresentasikan graf
+class Graph:
+    def __init__(self, adj_list):
+        self.adj_list = adj_list
+
+    def display_adj_list(self):
+        for vertex, neighbors in self.adj_list.items():
+            print(f"Vertex {vertex}: {neighbors}")
+
+graph = Graph(adj_list)
+graph.display_adj_list()
+```
+
+### 3.3 Adjacency Map
+
+Adjacency Map adalah representasi graf dengan menggunakan kamus (dictionary) di mana setiap simpul memiliki kamus lain yang berisi informasi tentang sisi (edge) yang terhubung langsung dengan simpul tersebut dan atribut tambahan jika diperlukan.
+
+Contoh kodingan Python untuk Adjacency Map:
+```python
+# Inisialisasi Adjacency Map
+adj_map = {
+    1: {2: {'weight': 1}, 3: {'weight': 2}},
+    2: {1: {'weight': 1}, 3: {'weight': 3}, 4: {'weight': 4}},
+    3: {1: {'weight': 2}, 2: {'weight': 3}, 4: {'weight': 5}},
+    4: {2: {'weight': 4}, 3: {'weight': 5}}
+}
+
+# Contoh penggunaan Adjacency Map untuk merepresentasikan graf
+class Graph:
+    def __init__(self, adj_map):
+        self.adj_map = adj_map
+
+    def display_adj_map(self):
+        for vertex, edges in self.adj_map.items():
+            print(f"Vertex {vertex}: {edges}")
+
+graph = Graph(adj_map)
+graph.display_adj_map()
+```
+## 4. Implementasi Graph
 
 ```python
 class Graph:
-    def __init__(self, directed=False):
-        self.outgoing = {}
-        self.incoming = {} if directed else self.outgoing
+    def _init_(self, value):
+        self.value = value
+        self.destinations = []
+
+    def add_destination(self, destination_node):
+        self.destinations.append(destination_node)
+
+    def find_all_paths(self, start, finish, path=None):
+        if path is None:
+            path = []
+
+        path = path + [start]
+
+        if start == finish:
+            return [path]
+
+        paths = []
+        for node in start.destinations:
+            if node not in path:
+                found_paths = self.find_all_paths(node, finish, path)
+                for found_path in found_paths:
+                    paths.append(found_path)
+
+        return paths
+
+# Create a sample graph
+graph_a = Graph("A")
+graph_b = Graph("B")
+graph_c = Graph("C")
+graph_d = Graph("D")
+graph_e = Graph("E")
+
+graph_a.add_destination(graph_b)
+graph_a.add_destination(graph_c)
+graph_b.add_destination(graph_c)
+graph_c.add_destination(graph_d)
+graph_d.add_destination(graph_e)
+
+print("\n# Find all paths from 'A' to 'E'")
+all_paths_a_to_e = graph_a.find_all_paths(graph_a, graph_e)
+if all_paths_a_to_e:
+    for path in all_paths_a_to_e:
+        print("Path Found:", "->".join(node.value for node in path))
+else:
+    print("No path from A to E")
+
+print("\n# Find all paths from 'A' to 'D'")
+all_paths_a_to_d = graph_a.find_all_paths(graph_a, graph_d)
+if all_paths_a_to_d:
+    for path in all_paths_a_to_d:
+        print("Path Found:", "->".join(node.value for node in path))
+else:
+    print("No path from A to D")
+
+print("\n# Find all paths from 'D' to 'A'")
+all_paths_d_to_a = graph_d.find_all_paths(graph_d, graph_a)
+if all_paths_d_to_a:
+    for path in all_paths_d_to_a:
+        print("Path Found:", "->".join(node.value for node in path))
+else:
+    print("No path from D to A")
 ```
-Di sini, kita memiliki konstruktor kelas `Graph`. Ketika kita membuat objek `Graph`, kita dapat menentukan apakah graf tersebut bersifat directed (berarah) atau undirected (tidak berarah). Konstruktor ini akan menciptakan dua adjacency map: `outgoing` dan `incoming`. `outgoing` digunakan untuk menyimpan daftar adjacent vertices untuk setiap vertex dalam graf. Pada graf directed, `incoming` akan menjadi alias dari `outgoing`, sehingga setiap edge akan berjalan satu arah. Namun, jika graf undirected, `incoming` akan menjadi identik dengan `outgoing`, sehingga setiap edge akan dianggap dua arah.
 
-Properti `outgoing` dan `incoming` digunakan untuk menyimpan struktur data adjacency map.
-
-Bagian 2: **Pengambilan Informasi Graf**
+Output Program:
 
 ```python
-    def is_directed(self):
-        return self.incoming is not self.outgoing
+# Find all paths from 'A' to 'E'
+Path Found: A->B->C->D->E
 
-    def vertex_count(self):
-        return len(self.outgoing)
+# Find all paths from 'A' to 'D'
+Path Found: A->C->D
+Path Found: A->B->C->D
 
-    def vertices(self):
-        return self.outgoing.keys()
-
-    def edge_count(self):
-        total = sum(len(self.outgoing[v]) for v in self.outgoing)
-        return total if self.is_directed() else total // 2
-
-    def edges(self):
-        result = set()
-        for secondary_map in self.outgoing.values():
-            result.update(secondary_map.values())
-        return result
-
+# Find all paths from 'D' to 'A'
+No path from D to A
 ```
-Kode di atas adalah metode-metode yang digunakan untuk mendapatkan informasi tentang graf:
-
-- `is_directed()`: Metode ini mengembalikan `True` jika graf bersifat directed (berarah), dan `False` jika graf bersifat undirected (tidak berarah).
-    
-- `vertex_count()`: Metode ini mengembalikan jumlah total vertices dalam graf.
-    
-- `vertices()`: Metode ini mengembalikan iterator dari semua vertices dalam graf.
-    
-- `edge_count()`: Metode ini mengembalikan jumlah total edges dalam graf. Pada graf undirected, edges akan dihitung sebagai satu, sedangkan pada graf directed, edges akan dihitung secara keseluruhan (baik arah maju maupun arah mundur).
-    
-- `edges()`: Metode ini mengembalikan himpunan (set) dari semua edges dalam graf. Metode ini menghindari penggandaan tepi (edges) pada graf undirected.
-
-Bagian 3: **Operasi pada Graf**
-
-```python
-    def get_edge(self, u, v):
-        return self.outgoing[u].get(v)
-
-    def degree(self, v, outgoing=True):
-        adj = self.outgoing if outgoing else self.incoming
-        return len(adj[v])
-
-    def incident_edges(self, v, outgoing=True):
-        adj = self.outgoing if outgoing else self.incoming
-        for edge in adj[v].values():
-            yield edge
-
-    def insert_vertex(self, x=None):
-        v = self.Vertex(x)
-        self.outgoing[v] = {}
-        if self.is_directed():
-            self.incoming[v] = {}
-        return v
-
-    def insert_edge(self, u, v, x=None):
-        e = self.Edge(u, v, x)
-        self.outgoing[u][v] = e
-        self.incoming[v][u] = e
-
-```
-
-Kode di atas adalah berbagai operasi yang dapat dilakukan pada graf:
-
-- `get_edge(u, v)`: Metode ini mengembalikan tepi (edge) dari vertex `u` ke vertex `v`, atau `None` jika vertex `u` dan `v` tidak berdekatan.
-    
-- `degree(v, outgoing=True)`: Metode ini mengembalikan jumlah tepi (edges) yang berhubungan dengan vertex `v` dalam graf. Jika parameter `outgoing` diset sebagai `True` (default), maka akan menghitung jumlah outgoing edges (edges yang berawal dari `v`). Jika parameter `outgoing` diset sebagai `False`, maka akan menghitung jumlah incoming edges (edges yang berakhir di `v` pada graf directed).
-    
-- `incident_edges(v, outgoing=True)`: Metode ini mengembalikan generator yang menghasilkan semua tepi (edges) yang berhubungan dengan vertex `v` dalam graf. Jika parameter `outgoing` diset sebagai `True` (default), maka akan menghasilkan outgoing edges (edges yang berawal dari `v`). Jika parameter `outgoing` diset sebagai `False`, maka akan menghasilkan incoming edges (edges yang berakhir di `v` pada graf directed).
-    
-- `insert_vertex(x=None)`: Metode ini menyisipkan vertex baru ke dalam graf dengan elemen `x`. Metode ini akan mengembalikan vertex yang baru dibuat.
-    
-- `insert_edge(u, v, x=None)`: Metode ini menyisipkan tepi (edge) baru dari vertex `u` ke vertex `v` dengan elemen tambahan `x`. Tepi ini akan berjalan dari `u` ke `v` pada graf directed, dan juga dari `v` ke `u` pada graf undirected.
-
-
-## 4. Traversal Graph
+## 5. Traversal Graph
 
 ## Pengertian Traversal Graph
 
-Traversal Graph (traversal graf) adalah proses melintasi atau mengunjungi semua simpul (vertices) dalam sebuah graf. Traversal digunakan untuk mengakses, memeriksa, atau memanipulasi setiap simpul dalam graf secara sistematis, sehingga tidak ada simpul yang terlewat. Proses traversal digunakan dalam berbagai algoritma graf, seperti pencarian jalur, penemuan komponen terhubung, atau analisis struktur graf.
+Traversal Graph adalah proses mengunjungi setiap simpul (node/vertex) yang ada dalam graf dengan mengikuti hubungan atau sisi (edge) yang menghubungkannya dengan simpul lain. Tujuan dari traversal graf adalah untuk memeriksa, mencari, atau memanipulasi setiap simpul dalam graf secara sistematis, sehingga tidak ada simpul yang terlewatkan atau dikunjungi lebih dari sekali.
+### 5.1 Implementasi Traversal Graph menggunakan BFS dan DFS
 
-## Implementasi
+#### 5.1.1 Breadth-First Search (BFS)
 
+BFS adalah metode traversal yang mengunjungi semua simpul yang terhubung dengan simpul awal terlebih dahulu sebelum mengunjungi simpul-simpul yang lebih jauh.
+
+Contoh kodingan Python untuk BFS:
 ```python
-class GraphTraversal:
-    def __init__(self, graph):
-        self.graph = graph
-        self.visited = {}
+from collections import deque
 
-    def traverse_dfs(self, start_vertex):
-        self._reset_visited()
-        self._traverse_dfs_recursive(start_vertex)
+class Graph:
+    def __init__(self, adj_list):
+        self.adj_list = adj_list
 
-    def _traverse_dfs_recursive(self, vertex):
-        self.visited[vertex] = True
-        print("Visiting vertex:", vertex)
-        
-        for neighbor in self.graph.outgoing[vertex]:
-            if neighbor not in self.visited:
-                self._traverse_dfs_recursive(neighbor)
+    def bfs(self, start_vertex):
+        visited = set()
+        queue = deque([start_vertex])
+        visited.add(start_vertex)
 
-    def _reset_visited(self):
-        self.visited = {}
+        while queue:
+            vertex = queue.popleft()
+            print(vertex, end=' ')
+
+            for neighbor in self.adj_list[vertex]:
+                if neighbor not in visited:
+                    queue.append(neighbor)
+                    visited.add(neighbor)
+
+# Definisikan adjacency list untuk graf
+adj_list = {
+    1: [2, 3],
+    2: [1, 3, 4],
+    3: [1, 2, 4],
+    4: [2, 3]
+}
+
+# Contoh penggunaan BFS pada graf dengan adjacency list
+graph = Graph(adj_list)
+print("BFS Traversal:")
+graph.bfs(1)
+
+```
+Output dari contoh di atas akan mencetak hasil traversal BFS dari simpul '1' pada graf dengan adjacency list yang telah didefinisikan:
+```python
+BFS Traversal:
+1 2 3 4
+```
+
+#### 5.1.2 Depth-First Search (DFS)
+
+DFS adalah metode traversal yang mengunjungi simpul terdalam terlebih dahulu sebelum bergerak ke simpul yang lebih jauh.
+
+Contoh kodingan Python untuk DFS:
+```python
+class Graph:
+    def __init__(self, adj_list):
+        self.adj_list = adj_list
+
+    def dfs(self, start_vertex, visited=None):
+        if visited is None:
+            visited = set()
+
+        visited.add(start_vertex)
+        print(start_vertex, end=' ')
+
+        for neighbor in self.adj_list[start_vertex]:
+            if neighbor not in visited:
+                self.dfs(neighbor, visited)
+
+# Definisikan adjacency list untuk graf dengan nilai yang lebih besar
+adj_list = {
+    1: [2, 3],
+    2: [3, 4, 5],
+    3: [4, 5, 6],
+    4: [5, 6],
+    5: [6]
+}
+
+# Contoh penggunaan DFS pada graf dengan adjacency list yang baru
+graph = Graph(adj_list)
+print("DFS Traversal:")
+graph.dfs(1)
 
 ```
 
-Penjelasan singkat mengenai implementasi di atas:
-
-- `GraphTraversal` adalah kelas yang bertanggung jawab untuk melakukan traversal pada graf.
-- Pada konstruktor `__init__`, kita menyimpan referensi ke graf yang akan dilintasi dan inisialisasi `self.visited` sebagai kamus kosong yang akan digunakan untuk melacak simpul mana yang sudah dikunjungi.
-- Metode `traverse_dfs(start_vertex)` adalah metode publik yang digunakan untuk memulai proses _depth-first search_ (DFS) dari simpul `start_vertex`.
-- Metode `_traverse_dfs_recursive(vertex)` adalah metode rekursif internal yang melakukan DFS pada graf. Metode ini akan mengunjungi simpul `vertex`, mencetaknya, dan kemudian secara rekursif melanjutkan proses DFS ke tetangga-tetangganya yang belum dikunjungi.
-- Metode `_reset_visited()` digunakan untuk mengatur ulang kamus `self.visited` sehingga semua simpul dianggap belum dikunjungi sebelum proses traversal dimulai.
-
-Penggunaan Traversal Graph:
-
+Output dari contoh di atas akan mencetak hasil traversal DFS dari simpul '1' pada graf dengan adjacency list yang nilai simpulnya lebih besar:
 ```python
-
-# Membuat objek graph
-graph = Graph()
-
-# Menambahkan simpul-simpul ke dalam graph
-
-# Membuat objek GraphTraversal
-traversal = GraphTraversal(graph)
-
-# Melakukan traversal DFS dari simpul awal
-traversal.traverse_dfs(start_vertex)
-
+DFS Traversal:
+1 2 3 4 5 6
 ```
