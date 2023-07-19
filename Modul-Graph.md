@@ -6,6 +6,7 @@ Graf adalah cara untuk menggambarkan hubungan antara objek-objek. Terdapat dua k
 Contoh sederhana untuk memahami konsep graf adalah dengan membayangkan sebuah jaringan sosial. Setiap orang dalam jaringan tersebut dapat direpresentasikan sebagai simpul, sedangkan hubungan antara mereka (misalnya pertemanan) dapat direpresentasikan sebagai sisi. Dengan graf, kita dapat melihat dan menganalisis hubungan antara orang-orang dalam jaringan tersebut.
 
 ![Graph](https://image.slidesharecdn.com/slideminggu3pertemuan1strukturdata1repariert-150917223955-lva1-app6891/95/slide-minggu-3-pertemuan-1-struktur-data1-repariert-30-638.jpg?cb=1442529654)
+
 Graf memiliki berbagai aplikasi dalam berbagai bidang. Misalnya, dalam pemetaan, graf dapat digunakan untuk merepresentasikan jalan-jalan dan persimpangan dalam sebuah kota. Dalam transportasi, graf dapat digunakan untuk merepresentasikan jalur transportasi dan hubungan antara stasiun atau bandara. Dalam jaringan komputer, graf dapat digunakan untuk merepresentasikan hubungan antara perangkat dan rute komunikasi. Dalam rekayasa listrik, graf dapat digunakan untuk merepresentasikan jaringan kelistrikan dan aliran daya antara titik-titik dalam jaringan tersebut.
 
 Perlu diingat bahwa istilah "graf" dalam konteks ini berbeda dengan grafik batang (bar charts) atau grafik fungsi (function plots), yang merupakan representasi visual dari data. Graf yang kita bahas di sini adalah representasi struktur hubungan antara objek-objek.
