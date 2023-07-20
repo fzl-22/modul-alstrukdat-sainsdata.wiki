@@ -275,3 +275,7 @@ Output dari contoh di atas akan mencetak hasil traversal DFS dari simpul '1' pad
 DFS Traversal:
 1 2 3 4 5 6
 ```
+
+# Post Test Praktikum 13
+
+Link Soal dan Post Test Praktikum 13: [*Klik di sini*](https://forms.gle/HfZW2HqNDcWQEdcf9)
