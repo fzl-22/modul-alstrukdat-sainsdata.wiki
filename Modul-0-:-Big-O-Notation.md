@@ -1,8 +1,13 @@
 # Big O Notation
 
+![image](https://github.com/fzl-22/modul-alstrukdat-sainsdata/assets/94579033/cc9b53e4-f339-47d7-a120-17281b1d6cb2)
+
+
 Big O Notation adalah salah satu konsep penting dalam ilmu komputer dan analisis algoritma yang digunakan untuk mengukur kinerja algoritma dan kompleksitas waktu. Notasi ini membantu kita memperkirakan berapa lama waktu yang dibutuhkan untuk menjalankan suatu algoritma dalam kaitannya dengan ukuran inputnya.
 
 ## Pengertian
+
+![image](https://github.com/fzl-22/modul-alstrukdat-sainsdata/assets/94579033/7d679a5e-61d1-42ff-9bd1-e251fee307ab)
 
 Big O Notation menggambarkan kinerja suatu algoritma dengan cara memperkirakan jumlah operasi yang diperlukan oleh algoritma untuk menyelesaikan suatu masalah dalam kaitannya dengan ukuran masukan (input). Notasi ini memberikan batasan atas (upper bound) kinerja algoritma dalam hal waktu eksekusi atau penggunaan memori.
 
