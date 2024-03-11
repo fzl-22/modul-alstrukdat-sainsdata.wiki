@@ -227,8 +227,7 @@ Algoritma ini berjalan dalam kompleksitas $O(N)$ pada kasus terbaik dan $O(N\ lo
 
 ### Selection Sort
 
-![image](https://github.com/fzl-22/modul-alstrukdat-sainsdata/assets/94579033/efbe76e2-9d01-4d71-b5e2-1fc01a886bf2)
-
+![1_5WXRN62ddiM_Gcf4GDdCZg](https://github.com/fzl-22/modul-alstrukdat-sainsdata/assets/94579033/8b3dbd3c-3ea1-44eb-af49-fb3b191c9d2f)
 
 Selection Sort adalah salah satu algoritma pengurutan sederhana yang bekerja dengan cara mencari elemen terkecil dari array dan menukarnya dengan elemen pertama. Kemudian, mencari elemen terkecil kedua dari array dan menukarnya dengan elemen kedua, dan begitu seterusnya hingga seluruh array terurut.
 
