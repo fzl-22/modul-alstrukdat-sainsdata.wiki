@@ -222,3 +222,64 @@ print(A)
 `````
 
 Algoritma ini berjalan dalam kompleksitas $O(N)$ pada kasus terbaik dan $O(N\ log\ N)$ pada kasus rata-rata dan terburuk. Walaupun relatif lebih efisien secara waktu komputasi daripada Quick Sort, algoritma ini lebih boros memory karena terus-menerus mengalokasikan memory untuk pembuatan subarray baru saat *recursive call*.
+
+---
+
+### Selection Sort
+
+Selection Sort adalah salah satu algoritma pengurutan sederhana yang bekerja dengan cara mencari elemen terkecil dari array dan menukarnya dengan elemen pertama. Kemudian, mencari elemen terkecil kedua dari array dan menukarnya dengan elemen kedua, dan begitu seterusnya hingga seluruh array terurut.
+
+#### Cara Kerja
+
+1. **Pencarian Elemen Terkecil**: Pertama, algoritma mencari elemen terkecil dari array.
+
+2. **Menukar dengan Elemen Pertama**: Setelah menemukan elemen terkecil, algoritma menukarnya dengan elemen pertama.
+
+3. **Pencarian Elemen Terkecil Kedua**: Kemudian, algoritma mencari elemen terkecil kedua dari array, yang dimulai dari elemen kedua hingga elemen terakhir.
+
+4. **Menukar dengan Elemen Kedua**: Setelah menemukan elemen terkecil kedua, algoritma menukarnya dengan elemen kedua.
+
+5. **Pola Berlanjut**: Proses ini berlanjut hingga seluruh array terurut.
+
+#### Kelebihan
+
+- Sederhana untuk diimplementasikan.
+- Membutuhkan sedikit penulisan kode.
+
+#### Kekurangan
+
+- Tidak efisien untuk array besar karena memiliki kompleksitas waktu O(n^2).
+- Tidak efisien untuk array yang hampir terurut karena akan melakukan pertukaran pada setiap langkahnya.
+
+#### Implementasi Python
+
+```python
+def selection_sort(arr):
+    n = len(arr)
+    for i in range(n):
+        # Mencari indeks elemen terkecil yang belum diurutkan
+        min_index = i
+        for j in range(i + 1, n):
+            if arr[j] < arr[min_index]:
+                min_index = j
+        
+        # Menukar elemen terkecil dengan elemen pertama yang belum diurutkan
+        arr[i], arr[min_index] = arr[min_index], arr[i]
+    
+    return arr
+
+# Contoh penggunaan
+data = [64, 25, 12, 22, 11]
+print("Unsorted Array:", data)
+sorted_data = selection_sort(data)
+print("Sorted Array:", sorted_data)
+```
+
+#### Kompleksitas Waktu
+
+- Rata-rata: O(n^2)
+- Terburuk: O(n^2)
+
+#### Kompleksitas Ruang
+
+- O(1) - In-place sorting, tidak memerlukan ruang tambahan.
