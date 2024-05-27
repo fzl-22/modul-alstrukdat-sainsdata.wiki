@@ -104,7 +104,7 @@ graph.display_adj_map()
 
 ```python
 class Graph:
-    def _init_(self, value):
+    def __init__(self, value):
         self.value = value
         self.destinations = []
 
@@ -126,7 +126,7 @@ class Graph:
                 found_paths = self.find_all_paths(node, finish, path)
                 for found_path in found_paths:
                     paths.append(found_path)
-
+        print(paths)
         return paths
 
 # Create a sample graph
@@ -146,7 +146,7 @@ print("\n# Find all paths from 'A' to 'E'")
 all_paths_a_to_e = graph_a.find_all_paths(graph_a, graph_e)
 if all_paths_a_to_e:
     for path in all_paths_a_to_e:
-        print("Path Found:", "->".join(node.value for node in path))
+        print("\nPath Found:", " -> ".join(node.value for node in path))
 else:
     print("No path from A to E")
 
@@ -154,7 +154,7 @@ print("\n# Find all paths from 'A' to 'D'")
 all_paths_a_to_d = graph_a.find_all_paths(graph_a, graph_d)
 if all_paths_a_to_d:
     for path in all_paths_a_to_d:
-        print("Path Found:", "->".join(node.value for node in path))
+        print("Path Found:", " -> ".join(node.value for node in path))
 else:
     print("No path from A to D")
 
@@ -162,7 +162,7 @@ print("\n# Find all paths from 'D' to 'A'")
 all_paths_d_to_a = graph_d.find_all_paths(graph_d, graph_a)
 if all_paths_d_to_a:
     for path in all_paths_d_to_a:
-        print("Path Found:", "->".join(node.value for node in path))
+        print("Path Found:", " -> ".join(node.value for node in path))
 else:
     print("No path from D to A")
 ```
