@@ -126,7 +126,6 @@ class Graph:
                 found_paths = self.find_all_paths(node, finish, path)
                 for found_path in found_paths:
                     paths.append(found_path)
-        print(paths)
         return paths
 
 # Create a sample graph
